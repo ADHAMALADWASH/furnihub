@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Products</a>
+                        <a href="custom.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Custom</a>
+                        <a href="gallery.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Gallery</a>
+                        <a href="about.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">About</a>
+                        <a href="contact.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-black/95 backdrop-blur-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Products</a>
+                <a href="custom.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Custom</a>
+                <a href="gallery.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Gallery</a>
+                <a href="about.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        <!-- Success Section -->
+        <section class="py-20 text-center">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Success Icon -->
+                <div class="mb-8" data-aos="zoom-in">
+                    <div class="w-24 h-24 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-green-500/25">
+                        <i class="fas fa-check text-4xl text-white"></i>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h1 class="text-4xl sm:text-5xl font-bold mb-6 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        Order Confirmed Successfully!
+                    </h1>
+                    <p class="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
+                        Thank you for choosing FurniHub. Your order has been received successfully and we're excited to bring your furniture dreams to life.
+                    </p>
+                </div>
+
+                <!-- Order Reference -->
+                <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-8 mb-12 max-w-md mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-xl font-bold text-white mb-4">Order Reference Number</h3>
+                    <div class="bg-primary/20 border border-primary/30 rounded-lg p-4">
+                        <p class="text-2xl font-mono font-bold text-primary" id="orderRef">FH20241201001</p>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-3">Keep this number to track your order</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Promise Section -->
+        <section class="py-16 bg-gradient-to-r from-primary/5 to-secondary/5">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        We'll Contact You Soon
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Our team is working on your order right now
+                    </p>
+                </div>
+
+                <!-- Timeline -->
+                <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-center mb-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                                <i class="fas fa-clock text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-2xl font-bold text-white">Contact Timeline: Within 8 Hours</h3>
+                                <p class="text-gray-400">Our furniture specialists will contact you within the next 8 hours to discuss your order details, confirm specifications, and provide you with a detailed quote and timeline.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What Happens Next -->
+        <section class="py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        What Happens Next
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Here's what you can expect in the coming days
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Step 1 -->
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-white font-bold text-xl">1</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Review & Confirm</h3>
+                        <p class="text-gray-400 leading-relaxed">We'll review your requirements and confirm all details with you</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-white font-bold text-xl">2</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Quote & Timeline</h3>
+                        <p class="text-gray-400 leading-relaxed">You'll receive detailed pricing and manufacturing timeline</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-white font-bold text-xl">3</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Start Production</h3>
+                        <p class="text-gray-400 leading-relaxed">We begin crafting your perfect furniture piece</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-white font-bold text-xl">4</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Delivery</h3>
+                        <p class="text-gray-400 leading-relaxed">Professional delivery and installation at your location</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="py-16 bg-gradient-to-r from-primary/5 to-secondary/5">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div data-aos="fade-up">
+                    <h2 class="text-3xl font-bold text-white mb-6">Need Immediate Help?</h2>
+                    <p class="text-gray-400 mb-8">If you have any urgent questions or concerns, don't hesitate to contact us</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="https://wa.me/1234567890" target="_blank" class="inline-flex items-center px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors duration-300">
+                            <i class="fab fa-whatsapp mr-3 text-xl"></i>
+                            WhatsApp
+                        </a>
+                        <a href="tel:+1234567890" class="inline-flex items-center px-8 py-4 bg-primary hover:bg-secondary text-white font-semibold rounded-lg transition-colors duration-300">
+                            <i class="fas fa-phone mr-3"></i>
+                            Phone Call
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up">
+                    <a href="index.html" class="inline-flex items-center px-8 py-4 bg-black/40 border border-primary/30 text-white font-semibold rounded-lg hover:bg-primary/20 transition-colors duration-300">
+                        <i class="fas fa-home mr-3"></i>
+                        Back to Home
+                    </a>
+                    <a href="products.html" class="inline-flex items-center px-8 py-4 bg-primary hover:bg-secondary text-white font-semibold rounded-lg transition-colors duration-300">
+                        <i class="fas fa-shopping-bag mr-3"></i>
+                        Browse More Products
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Premium furniture marketplace connecting customers with trusted manufacturers
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-primary"></i>
+                            <span>Order Confirmation</span>: +1234567890
+                        </p>
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-headset mr-2 text-primary"></i>
+                            <span>Complaints & Support</span>: +1234567891
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-2">&copy; 2026 FurniHub. <span>All rights reserved</span>.</p>
+                    <a href="admin-login.html" class="text-xs text-gray-500 hover:text-primary transition-colors duration-300">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Generate order reference number
+        function generateOrderRef() {
+            const saved = localStorage.getItem('lastOrderRef');
+            if (saved) {
+                document.getElementById('orderRef').textContent = saved;
+            } else {
+                const date = new Date();
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+                const orderRef = `FH${year}${month}${day}${random}`;
+                document.getElementById('orderRef').textContent = orderRef;
+            }
+        }
+
+        // Initialize order reference
+        generateOrderRef();
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

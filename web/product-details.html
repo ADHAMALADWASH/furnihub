@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Step-by-step modal styles */
+        .step-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .step-indicator.active .w-10 {
+            background-color: #dc2626;
+            color: white;
+        }
+        
+        .step-indicator.active span {
+            color: #dc2626;
+        }
+        
+        .step-indicator.completed .w-10 {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .step-indicator.completed span {
+            color: #10b981;
+        }
+        
+        .product-type-option input:checked + div,
+        .wood-type-option input:checked + div,
+        .finish-option input:checked + div,
+        .availability-option input:checked + div,
+        .payment-option input:checked + div {
+            border-color: #dc2626;
+            background-color: rgba(220, 38, 38, 0.1);
+        }
+        
+        .step-content {
+            min-height: 400px;
+        }
+        
+        @media (max-width: 768px) {
+            .step-indicator {
+                font-size: 0.75rem;
+            }
+            
+            .step-indicator .w-10 {
+                width: 2rem;
+                height: 2rem;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-primary font-medium">Products</a>
+                        <a href="custom.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Custom</a>
+                        <a href="gallery.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Gallery</a>
+                        <a href="about.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">About</a>
+                        <a href="contact.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-black/95 backdrop-blur-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-primary">Products</a>
+                <a href="custom.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Custom</a>
+                <a href="gallery.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Gallery</a>
+                <a href="about.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 min-h-screen">
+        <!-- Breadcrumb -->
+        <section class="py-6 bg-gradient-to-r from-primary/10 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex" aria-label="Breadcrumb">
+                    <ol class="flex items-center space-x-4">
+                        <li>
+                            <a href="index.html" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fas fa-home"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right text-gray-500 text-sm"></i>
+                        </li>
+                        <li>
+                            <a href="products.html" class="text-gray-400 hover:text-white transition-colors">Products</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-chevron-right text-gray-500 text-sm"></i>
+                        </li>
+                        <li>
+                            <span id="productBreadcrumb" class="text-white">Loading...</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Product Details -->
+        <section class="py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="productContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Loading State -->
+                    <div class="col-span-2 text-center py-20">
+                        <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto mb-4"></div>
+                        <p class="text-gray-400">Loading product details...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Products -->
+        <section class="py-20 bg-gradient-to-r from-primary/5 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        Related Products
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        You might also like these products
+                    </p>
+                </div>
+                
+                <div id="relatedProductsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Related products will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark border border-primary/30 rounded-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white">Order Product</h3>
+                <button onclick="closeOrderModal()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="orderForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Full Name *</label>
+                        <input type="text" id="customerName" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Phone Number *</label>
+                        <input type="tel" id="customerPhone" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 text-sm font-medium mb-2">Email Address</label>
+                    <input type="email" id="customerEmail" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 text-sm font-medium mb-2">Governorate *</label>
+                    <select id="customerGovernorate" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary">
+                        <option value="">Select Governorate</option>
+                        <option value="Cairo">Cairo</option>
+                        <option value="Alexandria">Alexandria</option>
+                        <option value="Giza">Giza</option>
+                        <option value="Qalyubia">Qalyubia</option>
+                        <option value="Port Said">Port Said</option>
+                        <option value="Suez">Suez</option>
+                        <option value="Luxor">Luxor</option>
+                        <option value="Aswan">Aswan</option>
+                        <option value="Asyut">Asyut</option>
+                        <option value="Beheira">Beheira</option>
+                        <option value="Beni Suef">Beni Suef</option>
+                        <option value="Dakahlia">Dakahlia</option>
+                        <option value="Damietta">Damietta</option>
+                        <option value="Fayyum">Fayyum</option>
+                        <option value="Gharbia">Gharbia</option>
+                        <option value="Ismailia">Ismailia</option>
+                        <option value="Kafr el-Sheikh">Kafr el-Sheikh</option>
+                        <option value="Matrouh">Matrouh</option>
+                        <option value="Minya">Minya</option>
+                        <option value="Monufia">Monufia</option>
+                        <option value="New Valley">New Valley</option>
+                        <option value="North Sinai">North Sinai</option>
+                        <option value="Qena">Qena</option>
+                        <option value="Red Sea">Red Sea</option>
+                        <option value="Sharqia">Sharqia</option>
+                        <option value="Sohag">Sohag</option>
+                        <option value="South Sinai">South Sinai</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 text-sm font-medium mb-2">Detailed Address *</label>
+                    <textarea id="customerAddress" rows="3" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary resize-none" placeholder="Street, building number, apartment, landmarks..."></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 text-sm font-medium mb-2">Special Requirements</label>
+                    <textarea id="specialRequirements" rows="3" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary resize-none" placeholder="Any special requests or modifications..."></textarea>
+                </div>
+                
+                <div class="bg-black/50 border border-primary/30 rounded-lg p-4">
+                    <h4 class="text-white font-semibold mb-3">Order Summary</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Product:</span>
+                            <span id="orderProductName" class="text-white">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Price:</span>
+                            <span id="orderProductPrice" class="text-white">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Deposit Required:</span>
+                            <span id="orderDepositAmount" class="text-primary font-semibold">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end space-x-4">
+                    <button type="button" onclick="closeOrderModal()" class="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors duration-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Place Order
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Step-by-Step Custom Order Modal -->
+    <div id="customOrderModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark border border-primary/30 rounded-2xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white">Custom Wood Product Order</h3>
+                <button onclick="closeCustomOrderModal()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Step Indicator -->
+            <div class="flex items-center justify-center mb-8">
+                <div class="flex items-center space-x-4">
+                    <div class="step-indicator active" data-step="1">
+                        <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">1</div>
+                        <span class="text-sm mt-2 text-primary">Product Type</span>
+                    </div>
+                    <div class="w-8 h-0.5 bg-gray-600"></div>
+                    <div class="step-indicator" data-step="2">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 text-gray-400 flex items-center justify-center font-bold">2</div>
+                        <span class="text-sm mt-2 text-gray-400">Wood Type</span>
+                    </div>
+                    <div class="w-8 h-0.5 bg-gray-600"></div>
+                    <div class="step-indicator" data-step="3">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 text-gray-400 flex items-center justify-center font-bold">3</div>
+                        <span class="text-sm mt-2 text-gray-400">Finish</span>
+                    </div>
+                    <div class="w-8 h-0.5 bg-gray-600"></div>
+                    <div class="step-indicator" data-step="4">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 text-gray-400 flex items-center justify-center font-bold">4</div>
+                        <span class="text-sm mt-2 text-gray-400">Availability</span>
+                    </div>
+                    <div class="w-8 h-0.5 bg-gray-600"></div>
+                    <div class="step-indicator" data-step="5">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 text-gray-400 flex items-center justify-center font-bold">5</div>
+                        <span class="text-sm mt-2 text-gray-400">Payment & Details</span>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="customOrderForm" class="space-y-6">
+                <!-- Step 1: Product Type Selection -->
+                <div id="step-1" class="step-content">
+                    <h4 class="text-xl font-bold text-white mb-4">Select Product Type</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <label class="product-type-option cursor-pointer">
+                            <input type="radio" name="productType" value="dining-table" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300 text-center">
+                                <i class="fas fa-table text-3xl text-primary mb-2"></i>
+                                <p class="text-white font-medium">Dining Table</p>
+                                <p class="text-gray-400 text-sm">Custom dining tables</p>
+                            </div>
+                        </label>
+                        <label class="product-type-option cursor-pointer">
+                            <input type="radio" name="productType" value="coffee-table" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300 text-center">
+                                <i class="fas fa-couch text-3xl text-primary mb-2"></i>
+                                <p class="text-white font-medium">Coffee Table</p>
+                                <p class="text-gray-400 text-sm">Living room tables</p>
+                            </div>
+                        </label>
+                        <label class="product-type-option cursor-pointer">
+                            <input type="radio" name="productType" value="bookshelf" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300 text-center">
+                                <i class="fas fa-book text-3xl text-primary mb-2"></i>
+                                <p class="text-white font-medium">Bookshelf</p>
+                                <p class="text-gray-400 text-sm">Storage solutions</p>
+                            </div>
+                        </label>
+                        <label class="product-type-option cursor-pointer">
+                            <input type="radio" name="productType" value="wardrobe" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300 text-center">
+                                <i class="fas fa-door-open text-3xl text-primary mb-2"></i>
+                                <p class="text-white font-medium">Wardrobe</p>
+                                <p class="text-gray-400 text-sm">Bedroom storage</p>
+                            </div>
+                        </label>
+                        <label class="product-type-option cursor-pointer">
+                            <input type="radio" name="productType" value="desk" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300 text-center">
+                                <i class="fas fa-desktop text-3xl text-primary mb-2"></i>
+                                <p class="text-white font-medium">Desk</p>
+                                <p class="text-gray-400 text-sm">Work surfaces</p>
+                            </div>
+                        </label>
+                        <label class="product-type-option cursor-pointer">
+                            <input type="radio" name="productType" value="custom" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300 text-center">
+                                <i class="fas fa-tools text-3xl text-primary mb-2"></i>
+                                <p class="text-white font-medium">Custom Design</p>
+                                <p class="text-gray-400 text-sm">Your own design</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 2: Wood Type Selection -->
+                <div id="step-2" class="step-content hidden">
+                    <h4 class="text-xl font-bold text-white mb-4">Select Wood Type</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="wood-type-option cursor-pointer">
+                            <input type="radio" name="woodType" value="oak" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-800 to-yellow-900 rounded-lg mr-4"></div>
+                                    <div>
+                                        <p class="text-white font-medium">Oak</p>
+                                        <p class="text-gray-400 text-sm">Durable and classic</p>
+                                        <p class="text-primary text-sm font-semibold">+$200</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wood-type-option cursor-pointer">
+                            <input type="radio" name="woodType" value="mahogany" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-red-900 to-red-800 rounded-lg mr-4"></div>
+                                    <div>
+                                        <p class="text-white font-medium">Mahogany</p>
+                                        <p class="text-gray-400 text-sm">Rich and elegant</p>
+                                        <p class="text-primary text-sm font-semibold">+$350</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wood-type-option cursor-pointer">
+                            <input type="radio" name="woodType" value="walnut" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-amber-900 to-amber-800 rounded-lg mr-4"></div>
+                                    <div>
+                                        <p class="text-white font-medium">Walnut</p>
+                                        <p class="text-gray-400 text-sm">Premium quality</p>
+                                        <p class="text-primary text-sm font-semibold">+$400</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="wood-type-option cursor-pointer">
+                            <input type="radio" name="woodType" value="pine" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-700 to-yellow-600 rounded-lg mr-4"></div>
+                                    <div>
+                                        <p class="text-white font-medium">Pine</p>
+                                        <p class="text-gray-400 text-sm">Affordable option</p>
+                                        <p class="text-primary text-sm font-semibold">Base Price</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 3: Finish Selection -->
+                <div id="step-3" class="step-content hidden">
+                    <h4 class="text-xl font-bold text-white mb-4">Select Finish</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="finish-option cursor-pointer">
+                            <input type="radio" name="finishType" value="natural" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-amber-200 to-amber-300 rounded-lg mr-4"></div>
+                                    <div>
+                                        <p class="text-white font-medium">Natural</p>
+                                        <p class="text-gray-400 text-sm">Clear protective coating</p>
+                                        <p class="text-primary text-sm font-semibold">Base Price</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="finish-option cursor-pointer">
+                            <input type="radio" name="finishType" value="stained" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-amber-800 to-amber-900 rounded-lg mr-4"></div>
+                                    <div>
+                                        <p class="text-white font-medium">Stained</p>
+                                        <p class="text-gray-400 text-sm">Rich color enhancement</p>
+                                        <p class="text-primary text-sm font-semibold">+$50</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="finish-option cursor-pointer">
+                            <input type="radio" name="finishType" value="painted" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg mr-4"></div>
+                                    <div>
+                                        <p class="text-white font-medium">Painted</p>
+                                        <p class="text-gray-400 text-sm">Custom color options</p>
+                                        <p class="text-primary text-sm font-semibold">+$75</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="finish-option cursor-pointer">
+                            <input type="radio" name="finishType" value="distressed" class="hidden">
+                            <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-gray-600 to-gray-700 rounded-lg mr-4"></div>
+                                    <div>
+                                        <p class="text-white font-medium">Distressed</p>
+                                        <p class="text-gray-400 text-sm">Vintage weathered look</p>
+                                        <p class="text-primary text-sm font-semibold">+$100</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 4: Availability Selection -->
+                <div id="step-4" class="step-content hidden">
+                    <h4 class="text-xl font-bold text-white mb-4">Product Availability</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <label class="availability-option cursor-pointer">
+                            <input type="radio" name="availability" value="ready" class="hidden">
+                            <div class="p-6 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="text-center">
+                                    <i class="fas fa-check-circle text-4xl text-green-400 mb-4"></i>
+                                    <h5 class="text-xl font-bold text-white mb-2">Ready Product</h5>
+                                    <p class="text-gray-400 text-sm mb-4">Available for immediate delivery</p>
+                                    <div class="bg-black/50 rounded-lg p-4">
+                                        <p class="text-white font-semibold mb-2">Payment Options:</p>
+                                        <p class="text-gray-300 text-sm">• 20% down payment + faster shipping</p>
+                                        <p class="text-gray-300 text-sm">• Cash on Delivery available</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="availability-option cursor-pointer">
+                            <input type="radio" name="availability" value="custom" class="hidden">
+                            <div class="p-6 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                <div class="text-center">
+                                    <i class="fas fa-tools text-4xl text-primary mb-4"></i>
+                                    <h5 class="text-xl font-bold text-white mb-2">Custom / Not Ready</h5>
+                                    <p class="text-gray-400 text-sm mb-4">Made to order (2-4 weeks)</p>
+                                    <div class="bg-black/50 rounded-lg p-4">
+                                        <p class="text-white font-semibold mb-2">Payment Required:</p>
+                                        <p class="text-primary text-lg font-bold">50% Down Payment</p>
+                                        <p class="text-gray-300 text-sm">Mandatory for custom orders</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 5: Payment & Customer Details -->
+                <div id="step-5" class="step-content hidden">
+                    <h4 class="text-xl font-bold text-white mb-4">Payment & Customer Details</h4>
+                    
+                    <!-- Payment Options (shown based on availability selection) -->
+                    <div id="payment-options" class="mb-6">
+                        <h5 class="text-lg font-semibold text-white mb-3">Payment Options</h5>
+                        <div id="ready-payment-options" class="space-y-3 hidden">
+                            <label class="payment-option cursor-pointer">
+                                <input type="radio" name="paymentOption" value="down_payment_20" class="hidden">
+                                <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-white font-medium">20% Down Payment</p>
+                                            <p class="text-gray-400 text-sm">Faster shipping included</p>
+                                        </div>
+                                        <p class="text-primary font-bold" id="down-payment-20">$0.00</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="payment-option cursor-pointer">
+                                <input type="radio" name="paymentOption" value="cash_on_delivery" class="hidden">
+                                <div class="p-4 border-2 border-gray-600 rounded-lg hover:border-primary transition-colors duration-300">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-white font-medium">Cash on Delivery</p>
+                                            <p class="text-gray-400 text-sm">Pay when you receive</p>
+                                        </div>
+                                        <p class="text-primary font-bold" id="full-payment">$0.00</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        <div id="custom-payment-options" class="hidden">
+                            <div class="p-4 bg-primary/10 border border-primary/30 rounded-lg">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-white font-medium">50% Down Payment</p>
+                                        <p class="text-gray-400 text-sm">Required for custom orders</p>
+                                    </div>
+                                    <p class="text-primary font-bold" id="down-payment-50">$0.00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Details -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-300 text-sm font-medium mb-2">Full Name *</label>
+                            <input type="text" name="customerName" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 text-sm font-medium mb-2">Phone Number *</label>
+                            <input type="tel" name="customerPhone" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Email Address</label>
+                        <input type="email" name="customerEmail" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Governorate *</label>
+                        <select name="customerGovernorate" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary">
+                            <option value="">Select Governorate</option>
+                            <option value="Cairo">Cairo</option>
+                            <option value="Alexandria">Alexandria</option>
+                            <option value="Giza">Giza</option>
+                            <option value="Qalyubia">Qalyubia</option>
+                            <option value="Port Said">Port Said</option>
+                            <option value="Suez">Suez</option>
+                            <option value="Luxor">Luxor</option>
+                            <option value="Aswan">Aswan</option>
+                            <option value="Asyut">Asyut</option>
+                            <option value="Beheira">Beheira</option>
+                            <option value="Beni Suef">Beni Suef</option>
+                            <option value="Dakahlia">Dakahlia</option>
+                            <option value="Damietta">Damietta</option>
+                            <option value="Fayyum">Fayyum</option>
+                            <option value="Gharbia">Gharbia</option>
+                            <option value="Ismailia">Ismailia</option>
+                            <option value="Kafr el-Sheikh">Kafr el-Sheikh</option>
+                            <option value="Matrouh">Matrouh</option>
+                            <option value="Minya">Minya</option>
+                            <option value="Monufia">Monufia</option>
+                            <option value="New Valley">New Valley</option>
+                            <option value="North Sinai">North Sinai</option>
+                            <option value="Qena">Qena</option>
+                            <option value="Red Sea">Red Sea</option>
+                            <option value="Sharqia">Sharqia</option>
+                            <option value="Sohag">Sohag</option>
+                            <option value="South Sinai">South Sinai</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Detailed Address *</label>
+                        <textarea name="customerAddress" rows="3" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary resize-none" placeholder="Street, building number, apartment, landmarks..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Special Requirements</label>
+                        <textarea name="specialRequirements" rows="3" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary resize-none" placeholder="Any special requests, dimensions, or modifications..."></textarea>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="bg-black/50 border border-primary/30 rounded-lg p-6">
+                        <h5 class="text-white font-semibold mb-4">Order Summary</h5>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Product Type:</span>
+                                <span id="summary-product-type" class="text-white">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Wood Type:</span>
+                                <span id="summary-wood-type" class="text-white">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Finish:</span>
+                                <span id="summary-finish" class="text-white">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Availability:</span>
+                                <span id="summary-availability" class="text-white">-</span>
+                            </div>
+                            <div class="border-t border-gray-600 pt-2 mt-2">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Base Price:</span>
+                                    <span id="summary-base-price" class="text-white">$500.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Additional Costs:</span>
+                                    <span id="summary-additional-costs" class="text-white">$0.00</span>
+                                </div>
+                                <div class="flex justify-between font-bold text-lg">
+                                    <span class="text-white">Total Price:</span>
+                                    <span id="summary-total-price" class="text-primary">$500.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Payment Required:</span>
+                                    <span id="summary-payment-required" class="text-primary font-semibold">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between pt-6">
+                    <button type="button" id="prevBtn" onclick="changeStep(-1)" class="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors duration-300 hidden">
+                        <i class="fas fa-arrow-left mr-2"></i>Previous
+                    </button>
+                    <button type="button" id="nextBtn" onclick="changeStep(1)" class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300 ml-auto">
+                        Next<i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button type="submit" id="submitBtn" class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300 ml-auto hidden">
+                        <i class="fab fa-whatsapp mr-2"></i>Place Order
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark border border-primary/30 rounded-2xl p-8 max-w-md w-full">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-mobile-alt text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Payment Information</h3>
+                <p class="text-gray-300 mb-6">Complete your payment using Vodafone Cash</p>
+                
+                <div class="bg-black/50 border border-primary/30 rounded-lg p-4 mb-6">
+                    <p class="text-gray-400 text-sm mb-2">Send payment to:</p>
+                    <p class="text-2xl font-bold text-primary">01068228935</p>
+                    <p class="text-gray-400 text-sm mt-2">Vodafone Cash</p>
+                </div>
+                
+                <div class="text-left mb-6">
+                    <p class="text-gray-400 text-sm mb-1">Order Total:</p>
+                    <p class="text-white font-semibold" id="paymentTotal">$0.00</p>
+                    <p class="text-gray-400 text-sm mb-1 mt-3">Deposit Required:</p>
+                    <p class="text-primary font-bold text-lg" id="paymentDeposit">$0.00</p>
+                </div>
+                
+                <p class="text-gray-400 text-sm mb-6">After payment, we will contact you within 8 hours to confirm your order and provide delivery details.</p>
+                
+                <button onclick="closePaymentModal()" class="w-full px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                    I've Made the Payment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Premium furniture marketplace connecting customers with trusted manufacturers
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-primary"></i>
+                            Order Confirmation: +1234567890
+                        </p>
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-headset mr-2 text-primary"></i>
+                            Support & Complaints: +1234567891
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-2">&copy; 2026 FurniHub. All rights reserved.</p>
+                    <a href="admin-login.html" class="text-xs text-gray-500 hover:text-primary transition-colors duration-300">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        let currentProduct = null;
+
+        // Load product details when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            if (productId) {
+                loadProductDetails(productId);
+            } else {
+                showError('Product not found');
+            }
+
+            // Setup order form
+            const orderForm = document.getElementById('orderForm');
+            if (orderForm) {
+                orderForm.addEventListener('submit', handleOrderSubmission);
+            }
+        });
+
+        // Load product details
+        async function loadProductDetails(productId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/products/${productId}`);
+                if (!response.ok) {
+                    throw new Error('Product not found');
+                }
+                
+                const product = await response.json();
+                currentProduct = product;
+                displayProductDetails(product);
+                loadRelatedProducts(product.category_id, product.id);
+            } catch (error) {
+                console.error('Error loading product:', error);
+                showError('Failed to load product details');
+            }
+        }
+
+        // Display product details
+        function displayProductDetails(product) {
+            document.title = `${product.name} - FurniHub`;
+            document.getElementById('productBreadcrumb').textContent = product.name;
+
+            const container = document.getElementById('productContainer');
+            container.innerHTML = `
+                <!-- Product Images -->
+                <div class="space-y-4">
+                    <div class="swiper productSwiper">
+                        <div class="swiper-wrapper">
+                            ${product.images && product.images.length > 0 ? 
+                                product.images.map(img => `
+                                    <div class="swiper-slide">
+                                        <img src="${img.image_url}" alt="${product.name}" class="w-full h-96 object-cover rounded-2xl">
+                                    </div>
+                                `).join('') :
+                                `<div class="swiper-slide">
+                                    <div class="w-full h-96 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i class="fas fa-image text-6xl mb-4"></i>
+                                            <p class="text-lg">No Image Available</p>
+                                        </div>
+                                    </div>
+                                </div>`
+                            }
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                    
+                    ${product.images && product.images.length > 1 ? `
+                        <div class="grid grid-cols-4 gap-2">
+                            ${product.images.slice(0, 4).map((img, index) => `
+                                <img src="${img.image_url}" alt="${product.name}" 
+                                     class="w-full h-20 object-cover rounded-lg cursor-pointer hover:opacity-75 transition-opacity"
+                                     onclick="goToSlide(${index})">
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- Product Information -->
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h1 class="text-4xl font-bold text-white">${product.name}</h1>
+                            ${product.is_special ? '<span class="px-4 py-2 bg-yellow-500 text-black rounded-full text-sm font-bold flex items-center"><i class="fas fa-star mr-1"></i>Special</span>' : ''}
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 mb-6">
+                            <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-medium">${product.category_name}</span>
+                            <span class="text-gray-400">•</span>
+                            <span class="text-gray-400">Deposit: ${product.deposit_percentage}%</span>
+                        </div>
+
+                        <div class="text-3xl font-bold text-primary mb-6">
+                            $${parseFloat(product.price).toFixed(2)}
+                            <span class="text-lg text-gray-400 font-normal">
+                                (Deposit: $${(parseFloat(product.price) * product.deposit_percentage / 100).toFixed(2)})
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${product.material ? `
+                            <div class="bg-black/30 border border-primary/20 rounded-xl p-4">
+                                <h3 class="text-white font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-cube mr-2 text-primary"></i>Material
+                                </h3>
+                                <p class="text-gray-300">${product.material}</p>
+                            </div>
+                        ` : ''}
+                        
+                        ${product.dimensions ? `
+                            <div class="bg-black/30 border border-primary/20 rounded-xl p-4">
+                                <h3 class="text-white font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-ruler-combined mr-2 text-primary"></i>Dimensions
+                                </h3>
+                                <p class="text-gray-300">${product.dimensions}</p>
+                            </div>
+                        ` : ''}
+                        
+                        ${product.color ? `
+                            <div class="bg-black/30 border border-primary/20 rounded-xl p-4">
+                                <h3 class="text-white font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-palette mr-2 text-primary"></i>Color
+                                </h3>
+                                <p class="text-gray-300">${product.color}</p>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="bg-black/30 border border-primary/20 rounded-xl p-4">
+                            <h3 class="text-white font-semibold mb-2 flex items-center">
+                                <i class="fas fa-box mr-2 text-primary"></i>Availability
+                            </h3>
+                            <p class="text-gray-300">${product.stock_quantity > 0 ? `In Stock (${product.stock_quantity} available)` : 'Made to Order'}</p>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    ${product.description ? `
+                        <div class="bg-black/30 border border-primary/20 rounded-xl p-6">
+                            <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                                <i class="fas fa-info-circle mr-2 text-primary"></i>Description
+                            </h3>
+                            <p class="text-gray-300 leading-relaxed">${product.description}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="redirectToOrderForm()" class="flex-1 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-primary/25" id="orderButton">
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            Order Now
+                        </button>
+                        <button onclick="contactAboutProduct()" class="flex-1 px-8 py-4 border-2 border-primary text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 hover:bg-primary/20">
+                            <i class="fas fa-comments mr-2"></i>
+                            Ask Questions
+                        </button>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="bg-gradient-to-r from-primary/10 to-secondary/5 border border-primary/20 rounded-xl p-6">
+                        <h3 class="text-xl font-semibold text-white mb-4">Why Choose This Product?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="text-gray-300">Premium Quality Materials</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="text-gray-300">Expert Craftsmanship</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="text-gray-300">Quality Guarantee</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="text-gray-300">Free Delivery*</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Initialize Swiper
+            initializeProductSwiper();
+        }
+
+        // Initialize product image swiper
+        function initializeProductSwiper() {
+            const swiper = new Swiper('.productSwiper', {
+                loop: true,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                autoplay: {
+                    delay: 5000,
+                },
+            });
+            
+            window.productSwiper = swiper;
+        }
+
+        // Go to specific slide
+        function goToSlide(index) {
+            if (window.productSwiper) {
+                window.productSwiper.slideTo(index);
+            }
+        }
+
+        // Load related products
+        async function loadRelatedProducts(categoryId, excludeId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/products?category=${categoryId}&limit=4`);
+                const products = await response.json();
+                
+                const relatedProducts = products.filter(p => p.id !== excludeId).slice(0, 4);
+                displayRelatedProducts(relatedProducts);
+            } catch (error) {
+                console.error('Error loading related products:', error);
+            }
+        }
+
+        // Display related products
+        function displayRelatedProducts(products) {
+            const container = document.getElementById('relatedProductsContainer');
+            
+            if (products.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center col-span-4">No related products found.</p>';
+                return;
+            }
+
+            container.innerHTML = products.map((product, index) => `
+                <div class="group bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 hover:scale-105" data-aos="fade-up" data-aos-delay="${index * 100}">
+                    <div class="relative h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center overflow-hidden">
+                        ${product.primary_image ? 
+                            `<img src="${product.primary_image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">` :
+                            `<div class="text-center text-gray-500">
+                                <i class="fas fa-image text-4xl mb-2"></i>
+                                <p class="text-sm">No Image</p>
+                            </div>`
+                        }
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors duration-300">${product.name}</h3>
+                        <p class="text-primary font-medium text-sm mb-3">${product.category_name}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-white font-semibold">$${parseFloat(product.price).toFixed(2)}</span>
+                            <a href="product-details.html?id=${product.id}" class="px-4 py-2 bg-primary hover:bg-secondary text-white text-sm rounded-lg transition-colors duration-300">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show order modal
+        function showOrderModal() {
+            if (!currentProduct) return;
+            
+            // Check if this is a Ready Wood Product (category_id = 7 or category_slug = 'ready-wood')
+            if (currentProduct.category_id === 7 || currentProduct.category_slug === 'ready-wood') {
+                showCustomOrderModal();
+                return;
+            }
+            
+            document.getElementById('orderProductName').textContent = currentProduct.name;
+            document.getElementById('orderProductPrice').textContent = `$${parseFloat(currentProduct.price).toFixed(2)}`;
+            document.getElementById('orderDepositAmount').textContent = `$${(parseFloat(currentProduct.price) * currentProduct.deposit_percentage / 100).toFixed(2)}`;
+            
+            document.getElementById('orderModal').classList.remove('hidden');
+        }
+
+        // Redirect to order form
+        function redirectToOrderForm() {
+            if (!currentProduct) return;
+            
+            let orderType = 'ready';
+            
+            // Determine order type based on product category or availability
+            if (currentProduct.category_id === 7 || currentProduct.category_slug === 'ready-wood') {
+                // Ready Wood Products can be ready or unready
+                orderType = 'unready'; // Default to unready for wood products
+            }
+            
+            const params = new URLSearchParams({
+                productId: currentProduct.id,
+                type: orderType
+            });
+            
+            window.location.href = `order-form.html?${params.toString()}`;
+        }
+
+        // Close order modal
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+            document.getElementById('orderForm').reset();
+        }
+
+        // Handle order submission
+        function handleOrderSubmission(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const orderData = {
+                customerName: formData.get('customerName') || document.getElementById('customerName').value,
+                customerPhone: formData.get('customerPhone') || document.getElementById('customerPhone').value,
+                customerEmail: formData.get('customerEmail') || document.getElementById('customerEmail').value,
+                governorate: formData.get('governorate') || document.getElementById('customerGovernorate').value,
+                address: formData.get('address') || document.getElementById('customerAddress').value,
+                specialRequirements: formData.get('specialRequirements') || document.getElementById('specialRequirements').value
+            };
+
+            // Validate required fields
+            if (!orderData.customerName || !orderData.customerPhone || !orderData.governorate || !orderData.address) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            // Create WhatsApp message
+            const message = `Hello! I would like to order the following product from FurniHub:
+
+Product: ${currentProduct.name}
+Price: $${parseFloat(currentProduct.price).toFixed(2)}
+Deposit Required: $${(parseFloat(currentProduct.price) * currentProduct.deposit_percentage / 100).toFixed(2)}
+
+Customer Information:
+Name: ${orderData.customerName}
+Phone: ${orderData.customerPhone}
+Email: ${orderData.customerEmail || 'Not provided'}
+Location: ${orderData.governorate}, Egypt
+Address: ${orderData.address}
+
+${orderData.specialRequirements ? `Special Requirements: ${orderData.specialRequirements}` : ''}
+
+Please confirm availability and provide delivery details.
+
+Thank you!`;
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+
+            // Show payment modal
+            showPaymentModal(parseFloat(currentProduct.price), parseFloat(currentProduct.price) * currentProduct.deposit_percentage / 100);
+
+            // Close order modal
+            closeOrderModal();
+
+            // Show success notification
+            showNotification('Order submitted successfully! Redirecting to confirmation page...', 'success');
+            setTimeout(() => {
+                window.location.href = 'order-confirmation.html';
+            }, 2000);
+        }
+
+        // Contact about product
+        function contactAboutProduct() {
+            if (!currentProduct) return;
+            
+            const message = `Hello! I have questions about this product from FurniHub:
+
+Product: ${currentProduct.name}
+Price: $${parseFloat(currentProduct.price).toFixed(2)}
+
+Please provide more information about this product.
+
+Thank you!`;
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Show error message
+        function showError(message) {
+            const container = document.getElementById('productContainer');
+            container.innerHTML = `
+                <div class="col-span-2 text-center py-20">
+                    <div class="w-24 h-24 bg-red-600/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-exclamation-triangle text-red-400 text-3xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white mb-4">Product Not Found</h2>
+                    <p class="text-gray-400 mb-8">${message}</p>
+                    <a href="products.html" class="inline-flex items-center px-6 py-3 bg-primary hover:bg-secondary text-white font-semibold rounded-lg transition-colors duration-300">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Products
+                    </a>
+                </div>
+            `;
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Custom Order Modal Functions
+        let currentStep = 1;
+        let customOrderData = {
+            productType: '',
+            woodType: '',
+            finishType: '',
+            availability: '',
+            paymentOption: '',
+            basePrice: 500,
+            additionalCosts: 0,
+            totalPrice: 500
+        };
+        
+        // Wood type pricing
+        const woodPricing = {
+            pine: 0,
+            oak: 200,
+            mahogany: 350,
+            walnut: 400
+        };
+        
+        // Finish pricing
+        const finishPricing = {
+            natural: 0,
+            stained: 50,
+            painted: 75,
+            distressed: 100
+        };
+
+        // Show custom order modal for Ready Wood Products
+        function showCustomOrderModal() {
+            document.getElementById('customOrderModal').classList.remove('hidden');
+            resetCustomOrderForm();
+        }
+        
+        // Close custom order modal
+        function closeCustomOrderModal() {
+            document.getElementById('customOrderModal').classList.add('hidden');
+            resetCustomOrderForm();
+        }
+        
+        // Reset custom order form
+        function resetCustomOrderForm() {
+            currentStep = 1;
+            customOrderData = {
+                productType: '',
+                woodType: '',
+                finishType: '',
+                availability: '',
+                paymentOption: '',
+                basePrice: 500,
+                additionalCosts: 0,
+                totalPrice: 500
+            };
+            
+            // Reset form
+            document.getElementById('customOrderForm').reset();
+            
+            // Reset step indicators
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                indicator.classList.remove('active', 'completed');
+                if (index === 0) indicator.classList.add('active');
+            });
+            
+            // Show first step
+            document.querySelectorAll('.step-content').forEach((content, index) => {
+                content.classList.toggle('hidden', index !== 0);
+            });
+            
+            // Reset buttons
+            document.getElementById('prevBtn').classList.add('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+            document.getElementById('submitBtn').classList.add('hidden');
+            
+            updateOrderSummary();
+        }
+        
+        // Change step function
+        function changeStep(direction) {
+            const newStep = currentStep + direction;
+            
+            if (newStep < 1 || newStep > 5) return;
+            
+            // Validate current step before proceeding
+            if (direction > 0 && !validateCurrentStep()) {
+                return;
+            }
+            
+            // Update step indicators
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                indicator.classList.remove('active', 'completed');
+                if (index + 1 < newStep) {
+                    indicator.classList.add('completed');
+                } else if (index + 1 === newStep) {
+                    indicator.classList.add('active');
+                }
+            });
+            
+            // Hide current step content
+            document.getElementById(`step-${currentStep}`).classList.add('hidden');
+            
+            // Show new step content
+            document.getElementById(`step-${newStep}`).classList.remove('hidden');
+            
+            currentStep = newStep;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').classList.toggle('hidden', currentStep === 1);
+            document.getElementById('nextBtn').classList.toggle('hidden', currentStep === 5);
+            document.getElementById('submitBtn').classList.toggle('hidden', currentStep !== 5);
+            
+            // Update payment options when reaching step 5
+            if (currentStep === 5) {
+                updatePaymentOptions();
+            }
+            
+            updateOrderSummary();
+        }
+        
+        // Validate current step
+        function validateCurrentStep() {
+            switch (currentStep) {
+                case 1:
+                    const productType = document.querySelector('input[name="productType"]:checked');
+                    if (!productType) {
+                        showNotification('Please select a product type', 'error');
+                        return false;
+                    }
+                    customOrderData.productType = productType.value;
+                    break;
+                    
+                case 2:
+                    const woodType = document.querySelector('input[name="woodType"]:checked');
+                    if (!woodType) {
+                        showNotification('Please select a wood type', 'error');
+                        return false;
+                    }
+                    customOrderData.woodType = woodType.value;
+                    customOrderData.additionalCosts = woodPricing[woodType.value] + finishPricing[customOrderData.finishType] || 0;
+                    customOrderData.totalPrice = customOrderData.basePrice + customOrderData.additionalCosts;
+                    break;
+                    
+                case 3:
+                    const finishType = document.querySelector('input[name="finishType"]:checked');
+                    if (!finishType) {
+                        showNotification('Please select a finish type', 'error');
+                        return false;
+                    }
+                    customOrderData.finishType = finishType.value;
+                    customOrderData.additionalCosts = woodPricing[customOrderData.woodType] + finishPricing[finishType.value];
+                    customOrderData.totalPrice = customOrderData.basePrice + customOrderData.additionalCosts;
+                    break;
+                    
+                case 4:
+                    const availability = document.querySelector('input[name="availability"]:checked');
+                    if (!availability) {
+                        showNotification('Please select product availability', 'error');
+                        return false;
+                    }
+                    customOrderData.availability = availability.value;
+                    break;
+            }
+            
+            return true;
+        }
+        
+        // Update payment options based on availability
+        function updatePaymentOptions() {
+            const readyOptions = document.getElementById('ready-payment-options');
+            const customOptions = document.getElementById('custom-payment-options');
+            
+            if (customOrderData.availability === 'ready') {
+                readyOptions.classList.remove('hidden');
+                customOptions.classList.add('hidden');
+                
+                // Update payment amounts
+                document.getElementById('down-payment-20').textContent = `$${(customOrderData.totalPrice * 0.2).toFixed(2)}`;
+                document.getElementById('full-payment').textContent = `$${customOrderData.totalPrice.toFixed(2)}`;
+            } else {
+                readyOptions.classList.add('hidden');
+                customOptions.classList.remove('hidden');
+                
+                // Update payment amount
+                document.getElementById('down-payment-50').textContent = `$${(customOrderData.totalPrice * 0.5).toFixed(2)}`;
+                
+                // Auto-select 50% down payment for custom orders
+                customOrderData.paymentOption = 'down_payment_50';
+            }
+        }
+        
+        // Update order summary
+        function updateOrderSummary() {
+            document.getElementById('summary-product-type').textContent = customOrderData.productType || '-';
+            document.getElementById('summary-wood-type').textContent = customOrderData.woodType || '-';
+            document.getElementById('summary-finish').textContent = customOrderData.finishType || '-';
+            document.getElementById('summary-availability').textContent = customOrderData.availability === 'ready' ? 'Ready Product' : customOrderData.availability === 'custom' ? 'Custom / Not Ready' : '-';
+            document.getElementById('summary-base-price').textContent = `$${customOrderData.basePrice.toFixed(2)}`;
+            document.getElementById('summary-additional-costs').textContent = `$${customOrderData.additionalCosts.toFixed(2)}`;
+            document.getElementById('summary-total-price').textContent = `$${customOrderData.totalPrice.toFixed(2)}`;
+            
+            // Update payment required
+            let paymentRequired = 0;
+            if (customOrderData.availability === 'ready') {
+                if (customOrderData.paymentOption === 'down_payment_20') {
+                    paymentRequired = customOrderData.totalPrice * 0.2;
+                } else if (customOrderData.paymentOption === 'cash_on_delivery') {
+                    paymentRequired = customOrderData.totalPrice;
+                }
+            } else if (customOrderData.availability === 'custom') {
+                paymentRequired = customOrderData.totalPrice * 0.5;
+            }
+            
+            document.getElementById('summary-payment-required').textContent = `$${paymentRequired.toFixed(2)}`;
+        }
+        
+        // Validate final step
+        function validateFinalStep() {
+            const customerName = document.querySelector('input[name="customerName"]').value;
+            const customerPhone = document.querySelector('input[name="customerPhone"]').value;
+            const governorate = document.querySelector('select[name="customerGovernorate"]').value;
+            const address = document.querySelector('textarea[name="customerAddress"]').value;
+            
+            if (!customerName || !customerPhone || !governorate || !address) {
+                showNotification('Please select a payment option', 'error');
+                return false;
+            }
+            
+            // Validate payment option for ready products
+            if (customOrderData.availability === 'ready') {
+                const paymentOption = document.querySelector('input[name="paymentOption"]:checked');
+                if (!paymentOption) {
+                    showNotification('Please select a payment option', 'error');
+                    return false;
+                }
+                customOrderData.paymentOption = paymentOption.value;
+            }
+            
+            return true;
+        }
+        
+        // Create WhatsApp message for custom order
+        function createCustomOrderWhatsAppMessage(orderData) {
+            return `Hello! I would like to place a custom wood product order from FurniHub:
+
+PRODUCT DETAILS:
+• Product Type: ${orderData.productType.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+• Wood Type: ${orderData.woodType.charAt(0).toUpperCase() + orderData.woodType.slice(1)}
+• Finish: ${orderData.finishType.charAt(0).toUpperCase() + orderData.finishType.slice(1)}
+• Availability: ${orderData.availability === 'ready' ? 'Ready Product' : 'Custom / Not Ready'}
+
+PRICING:
+• Total Price: $${orderData.totalPrice.toFixed(2)}
+• Payment Option: ${orderData.paymentOption === 'down_payment_20' ? '20% Down Payment' : 
+                   orderData.paymentOption === 'down_payment_50' ? '50% Down Payment' : 
+                   'Cash on Delivery'}
+• Payment Required: $${orderData.paymentRequired.toFixed(2)}
+
+CUSTOMER INFORMATION:
+• Name: ${orderData.customerName}
+• Phone: ${orderData.customerPhone}
+• Email: ${orderData.customerEmail || 'Not provided'}
+• Location: ${orderData.governorate}, Egypt
+• Address: ${orderData.address}
+
+${orderData.specialRequirements ? `SPECIAL REQUIREMENTS:
+${orderData.specialRequirements}` : ''}
+
+Please confirm availability and provide delivery details.
+
+Thank you!`;
+        }
+
+        // Handle custom order form submission
+        document.getElementById('customOrderForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate final step
+            if (!validateFinalStep()) {
+                return;
+            }
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            const orderData = {
+                customerName: formData.get('customerName'),
+                customerPhone: formData.get('customerPhone'),
+                customerEmail: formData.get('customerEmail'),
+                governorate: formData.get('customerGovernorate'),
+                address: formData.get('customerAddress'),
+                specialRequirements: formData.get('specialRequirements'),
+                productType: customOrderData.productType,
+                woodType: customOrderData.woodType,
+                finishType: customOrderData.finishType,
+                availability: customOrderData.availability,
+                paymentOption: customOrderData.paymentOption,
+                totalPrice: customOrderData.totalPrice,
+                paymentRequired: customOrderData.availability === 'ready' ? 
+                    (customOrderData.paymentOption === 'down_payment_20' ? customOrderData.totalPrice * 0.2 : customOrderData.totalPrice) :
+                    customOrderData.totalPrice * 0.5
+            };
+            
+            // Create WhatsApp message
+            const message = createCustomOrderWhatsAppMessage(orderData);
+            
+            // Send to WhatsApp
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Show payment modal
+            showPaymentModal(orderData.totalPrice, orderData.paymentRequired);
+            
+            // Close custom order modal
+            closeCustomOrderModal();
+            
+            // Show success notification
+            showNotification('Custom order submitted successfully! Redirecting to confirmation page...', 'success');
+            setTimeout(() => {
+                window.location.href = 'order-confirmation.html';
+            }, 2000);
+        });
+
+        // Add event listeners for option selections
+        document.querySelectorAll('input[name="productType"]').forEach(input => {
+            input.addEventListener('change', updateOrderSummary);
+        });
+        
+        document.querySelectorAll('input[name="woodType"]').forEach(input => {
+            input.addEventListener('change', updateOrderSummary);
+        });
+        
+        document.querySelectorAll('input[name="finishType"]').forEach(input => {
+            input.addEventListener('change', updateOrderSummary);
+        });
+        
+        document.querySelectorAll('input[name="availability"]').forEach(input => {
+            input.addEventListener('change', updateOrderSummary);
+        });
+        
+        document.querySelectorAll('input[name="paymentOption"]').forEach(input => {
+            input.addEventListener('change', function() {
+                customOrderData.paymentOption = this.value;
+                updateOrderSummary();
+            });
+        });
+
+        // Make functions globally accessible
+        window.showCustomOrderModal = showCustomOrderModal;
+        window.closeCustomOrderModal = closeCustomOrderModal;
+        window.changeStep = changeStep;
+    </script>
+</body>
+</html>

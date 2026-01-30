@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Products</a>
+                        <a href="custom.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Custom</a>
+                        <a href="gallery.html" class="text-primary font-medium">Gallery</a>
+                        <a href="about.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">About</a>
+                        <a href="contact.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-wood-light hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-wood-dark/95 backdrop-blur-lg border-t border-primary/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">Products</a>
+                <a href="custom.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">Custom</a>
+                <a href="gallery.html" class="block px-3 py-2 text-primary">Gallery</a>
+                <a href="about.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 min-h-screen">
+        <!-- Header Section -->
+        <section class="py-16 bg-gradient-to-r from-primary/10 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent" data-aos="fade-up">
+                    Craftsmanship Gallery
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
+                    Witness the artistry and attention to detail in every piece we create
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery Filters -->
+        <section class="py-8 bg-wood-dark/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up">
+                    <button onclick="filterGallery('all')" class="gallery-filter active px-6 py-3 bg-primary/20 text-primary rounded-lg hover:bg-primary hover:text-wood-light transition-colors duration-300 border border-primary/30">
+                        All Projects
+                    </button>
+                    <button onclick="filterGallery('dining')" class="gallery-filter px-6 py-3 bg-wood-dark/30 text-wood hover:bg-primary hover:text-wood-light transition-colors duration-300 border border-primary/30">
+                        Dining Rooms
+                    </button>
+                    <button onclick="filterGallery('living')" class="gallery-filter px-6 py-3 bg-wood-dark/30 text-wood hover:bg-primary hover:text-wood-light transition-colors duration-300 border border-primary/30">
+                        Living Rooms
+                    </button>
+                    <button onclick="filterGallery('bedrooms')" class="gallery-filter px-6 py-3 bg-wood-dark/30 text-wood hover:bg-primary hover:text-wood-light transition-colors duration-300 border border-primary/30">
+                        Bedrooms
+                    </button>
+                    <button onclick="filterGallery('commercial')" class="gallery-filter px-6 py-3 bg-wood-dark/30 text-wood hover:bg-primary hover:text-wood-light transition-colors duration-300 border border-primary/30">
+                        Commercial
+                    </button>
+                    <button onclick="filterGallery('custom')" class="gallery-filter px-6 py-3 bg-wood-dark/30 text-wood hover:bg-primary hover:text-wood-light transition-colors duration-300 border border-primary/30">
+                        Custom Work
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Grid -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Gallery items will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Project -->
+        <section class="py-20 bg-gradient-to-r from-wood-dark/20 to-primary/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-wood-light to-primary bg-clip-text text-transparent font-serif">
+                        Featured Project
+                    </h2>
+                    <p class="text-wood max-w-2xl mx-auto font-serif">
+                        A showcase of our finest craftsmanship and attention to detail
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6" data-aos="fade-right">
+                        <h3 class="text-3xl font-bold text-wood-light font-serif">Handcrafted Oak Dining Set</h3>
+                        <p class="text-wood leading-relaxed">
+                            This stunning dining set represents the pinnacle of our craftsmanship. Made from sustainably sourced oak, 
+                            each piece is hand-finished with traditional techniques passed down through generations.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-wood">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span>100% Solid Oak Construction</span>
+                            </div>
+                            <div class="flex items-center text-wood">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span>Hand-Applied Natural Finish</span>
+                            </div>
+                            <div class="flex items-center text-wood">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span>Traditional Mortise & Tenon Joinery</span>
+                            </div>
+                            <div class="flex items-center text-wood">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span>Lifetime Craftsmanship Warranty</span>
+                            </div>
+                        </div>
+                        <a href="custom.html" class="inline-flex items-center px-6 py-3 bg-primary hover:bg-secondary text-wood-light font-semibold rounded-lg transition-colors duration-300">
+                            <i class="fas fa-tools mr-2"></i>
+                            Commission Similar Piece
+                        </a>
+                    </div>
+                    <div class="relative" data-aos="fade-left">
+                        <div class="bg-gradient-to-br from-wood-dark/40 to-primary/20 rounded-2xl p-8 border border-primary/30">
+                            <div class="aspect-square bg-wood/20 rounded-xl flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-image text-6xl text-wood/50 mb-4"></i>
+                                    <p class="text-wood/70">Featured Project Image</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Showcase -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-wood-light to-primary bg-clip-text text-transparent font-serif">
+                        Our Crafting Process
+                    </h2>
+                    <p class="text-wood max-w-2xl mx-auto font-serif">
+                        From raw materials to finished masterpiece - see how we bring your vision to life
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="bg-gradient-to-br from-wood-dark/40 to-primary/20 rounded-2xl p-8 border border-primary/30 mb-6">
+                            <div class="w-20 h-20 bg-primary/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-tree text-3xl text-wood-light"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-wood-light mb-2 font-serif">Material Selection</h3>
+                            <p class="text-wood/80 text-sm">Carefully choosing the finest hardwoods and sustainable materials</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="bg-gradient-to-br from-wood-dark/40 to-secondary/20 rounded-2xl p-8 border border-primary/30 mb-6">
+                            <div class="w-20 h-20 bg-secondary/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-drafting-compass text-3xl text-wood-light"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-wood-light mb-2 font-serif">Design & Planning</h3>
+                            <p class="text-wood/80 text-sm">Creating detailed blueprints and 3D models for precision</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="bg-gradient-to-br from-wood-dark/40 to-accent/20 rounded-2xl p-8 border border-primary/30 mb-6">
+                            <div class="w-20 h-20 bg-accent/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-hammer text-3xl text-wood-light"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-wood-light mb-2 font-serif">Expert Crafting</h3>
+                            <p class="text-wood/80 text-sm">Master craftsmen bring decades of experience to every piece</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="bg-gradient-to-br from-wood-dark/40 to-wood/20 rounded-2xl p-8 border border-primary/30 mb-6">
+                            <div class="w-20 h-20 bg-wood/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-medal text-3xl text-wood-light"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-wood-light mb-2 font-serif">Quality Finishing</h3>
+                            <p class="text-wood/80 text-sm">Hand-applied finishes and final quality inspection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Premium furniture marketplace connecting customers with master craftsmen
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-primary"></i>
+                            Order Confirmation: +1234567890
+                        </p>
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-headset mr-2 text-primary"></i>
+                            Support & Complaints: +1234567891
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-2">&copy; 2026 FurniHub. All rights reserved.</p>
+                    <a href="admin-login.html" class="text-xs text-gray-500 hover:text-primary transition-colors duration-300">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full">
+            <button onclick="closeGalleryModal()" class="absolute top-4 right-4 text-white hover:text-primary text-2xl z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalContent" class="bg-wood-dark/90 rounded-2xl p-8 border border-primary/30">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Load gallery when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGallery();
+        });
+    </script>
+</body>
+</html>

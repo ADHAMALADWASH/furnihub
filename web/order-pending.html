@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Pending - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Products</a>
+                        <a href="custom.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Custom</a>
+                        <a href="gallery.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Gallery</a>
+                        <a href="about.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">About</a>
+                        <a href="contact.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-black/95 backdrop-blur-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Products</a>
+                <a href="custom.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Custom</a>
+                <a href="gallery.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Gallery</a>
+                <a href="about.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 min-h-screen flex items-center justify-center">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Success Animation -->
+            <div class="mb-8" data-aos="zoom-in">
+                <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                    <i class="fas fa-check text-white text-3xl"></i>
+                </div>
+            </div>
+
+            <!-- Order Status -->
+            <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-8 shadow-2xl" data-aos="fade-up">
+                <h1 class="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                    Order Received Successfully!
+                </h1>
+                
+                <div class="mb-6">
+                    <p class="text-gray-400 text-lg mb-2">Your order number is:</p>
+                    <p id="orderNumber" class="text-2xl font-bold text-primary">AD1001</p>
+                </div>
+
+                <!-- Order Type Specific Message -->
+                <div id="orderMessage" class="mb-8">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+
+                <!-- WhatsApp Contact Promise -->
+                <div class="bg-green-600/10 border border-green-500/30 rounded-xl p-6 mb-8">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="w-12 h-12 bg-green-600/20 rounded-full flex items-center justify-center mr-4">
+                            <i class="fab fa-whatsapp text-green-400 text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="text-white font-semibold">We'll Contact You Soon</h3>
+                            <p class="text-green-400 text-sm">via WhatsApp within 8 hours</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm">
+                        Our team will reach out to you on WhatsApp to confirm your order details, 
+                        discuss delivery arrangements, and answer any questions you may have.
+                    </p>
+                </div>
+
+                <!-- Order Details -->
+                <div id="orderDetails" class="text-left mb-8">
+                    <!-- Order details will be populated by JavaScript -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="products.html" class="flex-1 px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors duration-300 font-semibold text-center">
+                        <i class="fas fa-shopping-bag mr-2"></i>Continue Shopping
+                    </a>
+                    <a href="index.html" class="flex-1 px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg hover:from-secondary hover:to-primary transition-all duration-300 font-semibold text-center">
+                        <i class="fas fa-home mr-2"></i>Back to Home
+                    </a>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="mt-8 pt-6 border-t border-gray-700">
+                    <p class="text-gray-400 text-sm mb-4">Need immediate assistance?</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="tel:+1234567890" class="flex items-center justify-center text-primary hover:text-secondary transition-colors duration-300">
+                            <i class="fas fa-phone mr-2"></i>+1234567890
+                        </a>
+                        <a href="mailto:orders@furnihub.com" class="flex items-center justify-center text-primary hover:text-secondary transition-colors duration-300">
+                            <i class="fas fa-envelope mr-2"></i>orders@furnihub.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Load order information
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderInfo();
+        });
+
+        function loadOrderInfo() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderNumber = urlParams.get('orderNumber');
+            const orderType = urlParams.get('type') || 'ready';
+
+            // Display order number
+            if (orderNumber) {
+                document.getElementById('orderNumber').textContent = orderNumber;
+            }
+
+            // Display order type specific message
+            displayOrderMessage(orderType);
+            
+            // Load order details (in a real app, this would fetch from API)
+            loadOrderDetails(orderNumber);
+        }
+
+        function displayOrderMessage(orderType) {
+            const messageContainer = document.getElementById('orderMessage');
+            
+            let message = '';
+            let statusColor = '';
+            let statusIcon = '';
+            
+            switch (orderType) {
+                case 'ready':
+                    message = 'Your order for a ready product has been received. We will prepare it for delivery and contact you to arrange the delivery schedule.';
+                    statusColor = 'text-green-400';
+                    statusIcon = 'fas fa-truck';
+                    break;
+                case 'unready':
+                    message = 'Your order for an unready product has been received along with your deposit payment. Production will begin shortly and we will keep you updated on the progress.';
+                    statusColor = 'text-yellow-400';
+                    statusIcon = 'fas fa-hammer';
+                    break;
+                case 'custom':
+                    message = 'Your custom furniture request has been received. Our design team will review your requirements and contact you with a detailed quote and timeline.';
+                    statusColor = 'text-blue-400';
+                    statusIcon = 'fas fa-drafting-compass';
+                    break;
+                default:
+                    message = 'Your order has been received and is being processed.';
+                    statusColor = 'text-primary';
+                    statusIcon = 'fas fa-cog';
+            }
+
+            messageContainer.innerHTML = `
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                        <i class="${statusIcon} ${statusColor}"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-white font-semibold mb-2">Order Status: ${getStatusText(orderType)}</h3>
+                        <p class="text-gray-300">${message}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStatusText(orderType) {
+            switch (orderType) {
+                case 'ready': return 'Confirmed - Ready for Delivery';
+                case 'unready': return 'In Production';
+                case 'custom': return 'Quote Pending';
+                default: return 'Processing';
+            }
+        }
+
+        async function loadOrderDetails(orderNumber) {
+            if (!orderNumber) return;
+
+            try {
+                // In a real implementation, this would fetch from API
+                // For now, we'll show sample data
+                const sampleOrder = {
+                    orderNumber: orderNumber,
+                    customerName: 'John Doe',
+                    productName: 'Classic Oak Dining Table',
+                    productCode: 'FH-DIN-001',
+                    totalAmount: 1200.00,
+                    depositPaid: 240.00,
+                    deliveryAddress: 'Cairo, Egypt',
+                    estimatedDelivery: '7-14 business days'
+                };
+
+                displayOrderDetails(sampleOrder);
+            } catch (error) {
+                console.error('Error loading order details:', error);
+            }
+        }
+
+        function displayOrderDetails(order) {
+            const detailsContainer = document.getElementById('orderDetails');
+            
+            detailsContainer.innerHTML = `
+                <div class="bg-black/30 border border-gray-600 rounded-lg p-4">
+                    <h4 class="text-white font-semibold mb-3">Order Details</h4>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Customer:</span>
+                            <span class="text-white">${order.customerName}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Product:</span>
+                            <span class="text-white">${order.productName}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Product Code:</span>
+                            <span class="text-primary">${order.productCode}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Total Amount:</span>
+                            <span class="text-white">$${order.totalAmount.toFixed(2)}</span>
+                        </div>
+                        ${order.depositPaid > 0 ? `
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Deposit Paid:</span>
+                                <span class="text-green-400">$${order.depositPaid.toFixed(2)}</span>
+                            </div>
+                        ` : ''}
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Delivery To:</span>
+                            <span class="text-white">${order.deliveryAddress}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Estimated Delivery:</span>
+                            <span class="text-white">${order.estimatedDelivery}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Auto-redirect after 30 seconds (optional)
+        setTimeout(() => {
+            const redirectBanner = document.createElement('div');
+            redirectBanner.className = 'fixed bottom-4 right-4 bg-primary/90 text-white px-4 py-2 rounded-lg shadow-lg';
+            redirectBanner.innerHTML = `
+                <p class="text-sm">Redirecting to home in <span id="countdown">10</span> seconds...</p>
+                <button onclick="this.parentElement.remove()" class="ml-2 text-white hover:text-gray-300">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            document.body.appendChild(redirectBanner);
+
+            let countdown = 10;
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                const countdownElement = document.getElementById('countdown');
+                if (countdownElement) {
+                    countdownElement.textContent = countdown;
+                }
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    window.location.href = 'index.html';
+                }
+            }, 1000);
+        }, 20000); // Show countdown after 20 seconds
+    </script>
+</body>
+</html>

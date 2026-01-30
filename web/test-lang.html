@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Test - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white min-h-screen">
+    <div class="container mx-auto px-4 py-20">
+        <div class="text-center">
+            <h1 class="text-4xl font-bold mb-8 text-primary">Premium Furniture for Every Home</h1>
+            <p class="text-xl mb-8">Discover quality craftsmanship and authentic design</p>
+            
+            <div class="bg-dark-light/50 p-8 rounded-lg max-w-md mx-auto">
+                <h2 class="text-2xl font-bold mb-4">Navigation Menu</h2>
+                <p class="mb-4">Home</p>
+                <p class="mb-4">Products</p>
+                <p class="mb-4">Custom Design</p>
+                <p class="mb-4">Gallery</p>
+                <p class="mb-4">About Us</p>
+                <p class="mb-4">Contact</p>
+            </div>
+            
+            <div class="mt-8">
+                <a href="index.html" class="bg-primary hover:bg-secondary px-6 py-3 rounded-lg text-white font-semibold transition-colors duration-300">
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

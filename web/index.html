@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FurniHub - Premium Furniture Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Products</a>
+                        <a href="custom.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Custom</a>
+                        <a href="gallery.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Gallery</a>
+                        <a href="about.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">About</a>
+                        <a href="contact.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-black/95 backdrop-blur-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 text-white hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Products</a>
+                <a href="custom.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Custom</a>
+                <a href="gallery.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Gallery</a>
+                <a href="about.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/60"></div>
+            
+            <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto" data-aos="fade-up">
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-gray-200 to-primary bg-clip-text text-transparent">
+                    Premium Furniture for Every Home
+                </h1>
+                <p class="text-xl sm:text-2xl mb-8 text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Discover quality craftsmanship and authentic design. Connect directly with master craftsmen and create the furniture of your dreams.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="products.html" class="group relative px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-primary/25 border border-primary/30">
+                        <span class="relative z-10 flex items-center">
+                            <i class="fas fa-shopping-bag mr-2"></i>
+                            <span>Browse Products</span>
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-secondary to-primary rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </a>
+                    <a href="custom.html" class="group px-8 py-4 border-2 border-primary text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 hover:bg-primary/20 hover:shadow-2xl hover:shadow-primary/25 bg-black/30 backdrop-blur-sm">
+                        <i class="fas fa-paint-brush mr-2"></i>
+                        <span>Custom Design</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Floating Elements -->
+            <div class="absolute top-20 left-10 w-20 h-20 bg-primary/20 rounded-full animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-32 h-32 bg-primary/10 rounded-full animate-pulse delay-1000"></div>
+        </section>
+
+        <!-- Hot Offers Section -->
+        <section class="py-20 bg-gradient-to-r from-primary/10 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        🔥 Hot Offers
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Limited time deals on premium furniture - Don't miss out!
+                    </p>
+                </div>
+                
+                <div id="hotOffersContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Hot offers will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="py-20 relative bg-gradient-to-b from-primary/5 to-dark/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        Our Furniture Categories
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Discover our premium collections, each piece crafted with love and precision by master craftsmen
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="category-card group cursor-pointer" data-category="antiques" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-black/40 to-primary/20 border border-primary/30 p-8 h-64 flex flex-col justify-between transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/20 backdrop-blur-sm">
+                            <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-16 h-16 bg-primary/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary/40 transition-colors duration-300 border border-primary/40">
+                                    <i class="fas fa-chess-rook text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors duration-300">Antiques</h3>
+                                <p class="text-gray-300 group-hover:text-white transition-colors duration-300">Authentic antique pieces with rich history and distinctive character</p>
+                            </div>
+                            <div class="relative z-10 flex items-center text-primary font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                                <span>Explore Collection</span> <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card group cursor-pointer" data-category="dining" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-black/40 to-secondary/20 border border-primary/30 p-8 h-64 flex flex-col justify-between transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/20 backdrop-blur-sm">
+                            <div class="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-16 h-16 bg-secondary/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-secondary/40 transition-colors duration-300 border border-secondary/40">
+                                    <i class="fas fa-utensils text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-secondary transition-colors duration-300">Dining Rooms</h3>
+                                <p class="text-gray-300 group-hover:text-white transition-colors duration-300">Elegant dining sets for memorable gatherings</p>
+                            </div>
+                            <div class="relative z-10 flex items-center text-secondary font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                                <span>Explore Collection</span> <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card group cursor-pointer" data-category="bedrooms" data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-black/40 to-primary/20 border border-primary/30 p-8 h-64 flex flex-col justify-between transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/20 backdrop-blur-sm">
+                            <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-16 h-16 bg-primary/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary/40 transition-colors duration-300 border border-primary/40">
+                                    <i class="fas fa-bed text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors duration-300">Bedrooms</h3>
+                                <p class="text-gray-300 group-hover:text-white transition-colors duration-300">Peaceful retreats with comfort and style</p>
+                            </div>
+                            <div class="relative z-10 flex items-center text-primary font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                                <span>Explore Collection</span> <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card group cursor-pointer" data-category="living" data-aos="fade-up" data-aos-delay="400">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-black/40 to-secondary/20 border border-primary/30 p-8 h-64 flex flex-col justify-between transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/20 backdrop-blur-sm">
+                            <div class="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-16 h-16 bg-secondary/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-secondary/40 transition-colors duration-300 border border-secondary/40">
+                                    <i class="fas fa-couch text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-secondary transition-colors duration-300">Living Rooms</h3>
+                                <p class="text-gray-300 group-hover:text-white transition-colors duration-300">Comfortable spaces for relaxation and entertainment</p>
+                            </div>
+                            <div class="relative z-10 flex items-center text-secondary font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                                <span>Explore Collection</span> <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card group cursor-pointer" data-category="chairs" data-aos="fade-up" data-aos-delay="500">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-black/40 to-primary/20 border border-primary/30 p-8 h-64 flex flex-col justify-between transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/20 backdrop-blur-sm">
+                            <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-16 h-16 bg-primary/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary/40 transition-colors duration-300 border border-primary/40">
+                                    <i class="fas fa-chair text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors duration-300">Chairs & Accessories</h3>
+                                <p class="text-gray-300 group-hover:text-white transition-colors duration-300">Seating solutions and decorative accents</p>
+                            </div>
+                            <div class="relative z-10 flex items-center text-primary font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                                <span>Explore Collection</span> <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card group cursor-pointer" data-category="commercial" data-aos="fade-up" data-aos-delay="600">
+                        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-black/40 to-secondary/20 border border-primary/30 p-8 h-64 flex flex-col justify-between transition-all duration-500 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-primary/20 backdrop-blur-sm">
+                            <div class="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-16 h-16 bg-secondary/30 rounded-full flex items-center justify-center mb-4 group-hover:bg-secondary/40 transition-colors duration-300 border border-secondary/40">
+                                    <i class="fas fa-store text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-secondary transition-colors duration-300">Café & Commercial</h3>
+                                <p class="text-gray-300 group-hover:text-white transition-colors duration-300">Professional furnishing for business spaces</p>
+                            </div>
+                            <div class="relative z-10 flex items-center text-secondary font-semibold group-hover:translate-x-2 transition-transform duration-300">
+                                <span>Explore Collection</span> <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Products Section -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        ⭐ Special Products
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Handpicked premium pieces crafted with exceptional attention to detail
+                    </p>
+                </div>
+                
+                <div id="specialProductsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Special products will be loaded here by JavaScript -->
+                </div>
+                
+                <div class="text-center mt-12" data-aos="fade-up">
+                    <a href="products.html" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-primary/25">
+                        <i class="fas fa-eye mr-2"></i>
+                        View All Products
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Elements Section -->
+        <section class="py-20 bg-gradient-to-r from-primary/5 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        Why Choose FurniHub?
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Experience the difference with our trusted marketplace
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-shield-alt text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-primary transition-colors duration-300">Secure Deposits</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Transparent pricing with 20% deposits for ready-made items and 50% for custom pieces. Your money is protected with our secure payment system.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fab fa-whatsapp text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-primary transition-colors duration-300">Direct Communication</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Connect instantly with manufacturers via WhatsApp for real-time updates, progress photos, and immediate support throughout your order.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-award text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-primary transition-colors duration-300">Quality Guarantee</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Partnered with verified manufacturers and suppliers. Every piece comes with quality assurance and craftsmanship guarantee.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Additional Benefits -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-xl p-6 text-center">
+                        <i class="fas fa-truck text-2xl text-primary mb-3"></i>
+                        <h4 class="text-white font-semibold mb-2">Free Delivery</h4>
+                        <p class="text-gray-400 text-sm">Complimentary delivery within city limits for orders above $500</p>
+                    </div>
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-xl p-6 text-center">
+                        <i class="fas fa-tools text-2xl text-primary mb-3"></i>
+                        <h4 class="text-white font-semibold mb-2">Expert Craftsmanship</h4>
+                        <p class="text-gray-400 text-sm">Skilled artisans with decades of furniture-making experience</p>
+                    </div>
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-xl p-6 text-center">
+                        <i class="fas fa-clock text-2xl text-primary mb-3"></i>
+                        <h4 class="text-white font-semibold mb-2">Timely Delivery</h4>
+                        <p class="text-gray-400 text-sm">Committed delivery schedules with regular progress updates</p>
+                    </div>
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-xl p-6 text-center">
+                        <i class="fas fa-leaf text-2xl text-primary mb-3"></i>
+                        <h4 class="text-white font-semibold mb-2">Eco-Friendly</h4>
+                        <p class="text-gray-400 text-sm">Sustainable materials and environmentally conscious practices</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        How FurniHub Works
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Simple steps to get your perfect furniture piece
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative mb-6">
+                            <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300">
+                                <span class="text-white font-bold text-2xl">1</span>
+                            </div>
+                            <div class="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-primary/50 to-transparent"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors duration-300">Browse & Select</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Explore our curated collection or submit a custom design request with your specific requirements and preferences.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative mb-6">
+                            <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300">
+                                <span class="text-white font-bold text-2xl">2</span>
+                            </div>
+                            <div class="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-primary/50 to-transparent"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors duration-300">Get Quote</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Receive detailed pricing, timeline, and specifications via WhatsApp. Ask questions and clarify details directly with manufacturers.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative mb-6">
+                            <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300">
+                                <span class="text-white font-bold text-2xl">3</span>
+                            </div>
+                            <div class="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-primary/50 to-transparent"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors duration-300">Secure Payment</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Pay your deposit securely to confirm the order. Track progress with regular updates and photos throughout the manufacturing process.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="400">
+                        <div class="relative mb-6">
+                            <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300">
+                                <span class="text-white font-bold text-2xl">4</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors duration-300">Enjoy Your Furniture</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Receive your custom-made furniture with professional delivery and setup. Enjoy quality craftsmanship built to last.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+                            </div>
+                            <div class="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-primary/50 to-transparent"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors duration-300">Get Quote</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Receive detailed pricing, timeline, and specifications via WhatsApp. Ask questions and clarify details directly with manufacturers.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative mb-6">
+                            <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300">
+                                <span class="text-white font-bold text-2xl">3</span>
+                            </div>
+                            <div class="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-primary/50 to-transparent"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors duration-300">Secure Payment</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Pay your deposit securely to confirm the order. Track progress with regular updates and photos throughout the manufacturing process.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="400">
+                        <div class="relative mb-6">
+                            <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300">
+                                <span class="text-white font-bold text-2xl">4</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors duration-300">Enjoy Your Furniture</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Receive your custom-made furniture with professional delivery and setup. Enjoy quality craftsmanship built to last.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-20 bg-gradient-to-r from-primary/5 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        What Our Customers Say
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Real experiences from satisfied customers
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            "Amazing experience! The custom dining table exceeded our expectations. The craftsmanship is outstanding and the communication throughout the process was excellent."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">SM</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Sarah Mitchell</h4>
+                                <p class="text-gray-400 text-sm">Homeowner</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            "FurniHub helped us furnish our entire café with beautiful, durable pieces. The commercial furniture quality is top-notch and delivery was right on schedule."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">MR</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Mike Rodriguez</h4>
+                                <p class="text-gray-400 text-sm">Café Owner</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            "The antique restoration service was phenomenal. They brought our family heirloom back to life while preserving its original character and charm."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">EJ</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Emily Johnson</h4>
+                                <p class="text-gray-400 text-sm">Interior Designer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-4xl sm:text-5xl font-bold text-primary mb-2">500+</div>
+                        <p class="text-gray-400">Happy Customers</p>
+                    </div>
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-4xl sm:text-5xl font-bold text-primary mb-2">50+</div>
+                        <p class="text-gray-400">Expert Craftsmen</p>
+                    </div>
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-4xl sm:text-5xl font-bold text-primary mb-2">1000+</div>
+                        <p class="text-gray-400">Pieces Created</p>
+                    </div>
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="text-4xl sm:text-5xl font-bold text-primary mb-2">98%</div>
+                        <p class="text-gray-400">Satisfaction Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Premium furniture marketplace connecting customers with trusted manufacturers
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-primary"></i>
+                            Order Confirmation: +1234567890
+                        </p>
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-headset mr-2 text-primary"></i>
+                            Complaints: +1234567891
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-2">&copy; 2026 FurniHub. All rights reserved.</p>
+                    <a href="admin-login.html" class="text-xs text-gray-500 hover:text-primary transition-colors duration-300">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

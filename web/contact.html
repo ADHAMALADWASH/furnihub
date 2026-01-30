@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Products</a>
+                        <a href="custom.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Custom</a>
+                        <a href="gallery.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Gallery</a>
+                        <a href="about.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">About</a>
+                        <a href="contact.html" class="text-primary font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-wood-light hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-wood-dark/95 backdrop-blur-lg border-t border-primary/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">Products</a>
+                <a href="custom.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">Custom</a>
+                <a href="gallery.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">Gallery</a>
+                <a href="about.html" class="block px-3 py-2 text-wood-light hover:text-primary transition-colors">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-primary">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 min-h-screen">
+        <!-- Header Section -->
+        <section class="py-16 bg-gradient-to-r from-primary/10 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent" data-aos="fade-up">
+                    Get In Touch
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
+                    Ready to start your furniture journey? We're here to help bring your vision to life.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Methods -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-20 h-20 bg-primary/30 rounded-full flex items-center justify-center mx-auto mb-6 border border-primary/40">
+                            <i class="fab fa-whatsapp text-3xl text-wood-light"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-wood-light mb-4 font-serif">WhatsApp Orders</h3>
+                        <p class="text-wood mb-4">Quick and direct communication for orders and inquiries</p>
+                        <a href="https://wa.me/1234567890" class="inline-flex items-center px-6 py-3 bg-primary hover:bg-secondary text-wood-light font-semibold rounded-lg transition-colors duration-300">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            +1 (234) 567-890
+                        </a>
+                    </div>
+                    
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-20 h-20 bg-secondary/30 rounded-full flex items-center justify-center mx-auto mb-6 border border-secondary/40">
+                            <i class="fas fa-phone text-3xl text-wood-light"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-wood-light mb-4 font-serif">Phone Support</h3>
+                        <p class="text-wood mb-4">Speak directly with our furniture specialists</p>
+                        <div class="space-y-2">
+                            <p class="text-wood">
+                                <strong>Orders:</strong> +1 (234) 567-890
+                            </p>
+                            <p class="text-wood">
+                                <strong>Support:</strong> +1 (234) 567-891
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-20 h-20 bg-accent/30 rounded-full flex items-center justify-center mx-auto mb-6 border border-accent/40">
+                            <i class="fas fa-envelope text-3xl text-wood-light"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-wood-light mb-4 font-serif">Email Us</h3>
+                        <p class="text-wood mb-4">Send detailed inquiries and project specifications</p>
+                        <div class="space-y-2">
+                            <p class="text-wood">
+                                <strong>General:</strong> info@furnihub.com
+                            </p>
+                            <p class="text-wood">
+                                <strong>Custom:</strong> custom@furnihub.com
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="py-16 bg-gradient-to-r from-wood-dark/20 to-primary/10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold mb-4 bg-gradient-to-r from-wood-light to-primary bg-clip-text text-transparent font-serif">
+                        Send Us a Message
+                    </h2>
+                    <p class="text-wood font-serif">
+                        Fill out the form below and we'll get back to you within 24 hours
+                    </p>
+                </div>
+                
+                <div class="bg-wood-dark/30 backdrop-blur-lg border border-primary/30 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="firstName" class="block text-sm font-medium text-wood">
+                                    <i class="fas fa-user mr-2 text-primary"></i>First Name *
+                                </label>
+                                <input type="text" id="firstName" name="firstName" required
+                                    class="w-full px-4 py-3 bg-dark/50 border border-wood-dark/50 rounded-xl text-wood-light placeholder-wood/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300"
+                                    placeholder="Enter your first name">
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <label for="lastName" class="block text-sm font-medium text-wood">
+                                    <i class="fas fa-user mr-2 text-primary"></i>Last Name *
+                                </label>
+                                <input type="text" id="lastName" name="lastName" required
+                                    class="w-full px-4 py-3 bg-dark/50 border border-wood-dark/50 rounded-xl text-wood-light placeholder-wood/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300"
+                                    placeholder="Enter your last name">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="email" class="block text-sm font-medium text-wood">
+                                    <i class="fas fa-envelope mr-2 text-primary"></i>Email Address *
+                                </label>
+                                <input type="email" id="email" name="email" required
+                                    class="w-full px-4 py-3 bg-dark/50 border border-wood-dark/50 rounded-xl text-wood-light placeholder-wood/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300"
+                                    placeholder="your.email@example.com">
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <label for="phone" class="block text-sm font-medium text-wood">
+                                    <i class="fas fa-phone mr-2 text-primary"></i>Phone Number
+                                </label>
+                                <input type="tel" id="phone" name="phone"
+                                    class="w-full px-4 py-3 bg-dark/50 border border-wood-dark/50 rounded-xl text-wood-light placeholder-wood/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300"
+                                    placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="subject" class="block text-sm font-medium text-wood">
+                                <i class="fas fa-tag mr-2 text-primary"></i>Subject *
+                            </label>
+                            <select id="subject" name="subject" required
+                                class="w-full px-4 py-3 bg-dark/50 border border-wood-dark/50 rounded-xl text-wood-light focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300 appearance-none cursor-pointer">
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="custom">Custom Furniture Request</option>
+                                <option value="order">Order Status</option>
+                                <option value="support">Customer Support</option>
+                                <option value="partnership">Partnership Opportunity</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="message" class="block text-sm font-medium text-wood">
+                                <i class="fas fa-comment mr-2 text-primary"></i>Message *
+                            </label>
+                            <textarea id="message" name="message" rows="6" required
+                                class="w-full px-4 py-3 bg-dark/50 border border-wood-dark/50 rounded-xl text-wood-light placeholder-wood/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300 resize-none"
+                                placeholder="Tell us about your project, questions, or how we can help you..."></textarea>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="newsletter" name="newsletter" class="mr-3 w-4 h-4 text-primary bg-dark border-wood-dark rounded focus:ring-primary">
+                            <label for="newsletter" class="text-wood text-sm">
+                                I'd like to receive updates about new products and special offers
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full group relative px-8 py-4 bg-gradient-to-r from-primary to-secondary text-wood-light font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-primary/25 focus:outline-none focus:ring-2 focus:ring-primary/50">
+                            <span class="relative z-10 flex items-center justify-center">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Send Message
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-secondary to-accent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workshop Location -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right">
+                        <h2 class="text-4xl font-bold mb-6 bg-gradient-to-r from-wood-light to-primary bg-clip-text text-transparent font-serif">
+                            Visit Our Workshop
+                        </h2>
+                        <p class="text-wood text-lg mb-6 leading-relaxed">
+                            Experience the craftsmanship firsthand at our main workshop. See our artisans at work, 
+                            feel the quality of our materials, and discuss your project in person.
+                        </p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-primary mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="text-wood-light font-semibold">Address</h4>
+                                    <p class="text-wood">123 Craftsman Lane<br>Woodville, WV 12345</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-primary mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="text-wood-light font-semibold">Workshop Hours</h4>
+                                    <p class="text-wood">
+                                        Monday - Friday: 8:00 AM - 6:00 PM<br>
+                                        Saturday: 9:00 AM - 4:00 PM<br>
+                                        Sunday: By appointment only
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-calendar text-primary mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="text-wood-light font-semibold">Appointments</h4>
+                                    <p class="text-wood">
+                                        Schedule a consultation to discuss your project and see our work up close.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#" onclick="scheduleVisit()" class="inline-flex items-center px-6 py-3 bg-primary hover:bg-secondary text-wood-light font-semibold rounded-lg transition-colors duration-300">
+                            <i class="fas fa-calendar-plus mr-2"></i>
+                            Schedule Visit
+                        </a>
+                    </div>
+                    
+                    <div class="relative" data-aos="fade-left">
+                        <div class="bg-gradient-to-br from-wood-dark/40 to-primary/20 rounded-2xl p-8 border border-primary/30">
+                            <div class="aspect-video bg-wood/20 rounded-xl flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-map text-6xl text-wood/50 mb-4"></i>
+                                    <p class="text-wood/70">Workshop Location Map</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-gradient-to-r from-wood-dark/20 to-primary/10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-wood-light to-primary bg-clip-text text-transparent font-serif">
+                        Frequently Asked Questions
+                    </h2>
+                    <p class="text-wood font-serif">
+                        Quick answers to common questions about our services
+                    </p>
+                </div>
+                
+                <div class="space-y-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-wood-dark/30 backdrop-blur-lg border border-primary/30 rounded-xl p-6">
+                        <button class="faq-toggle w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                            <h3 class="text-lg font-semibold text-wood-light font-serif">What's the best way to contact you for urgent orders?</h3>
+                            <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden mt-4 text-wood">
+                            <p>For urgent orders or time-sensitive inquiries, WhatsApp is your best option. We monitor our WhatsApp messages throughout business hours and can provide immediate responses for order status, delivery updates, and urgent questions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-wood-dark/30 backdrop-blur-lg border border-primary/30 rounded-xl p-6">
+                        <button class="faq-toggle w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                            <h3 class="text-lg font-semibold text-wood-light font-serif">Do you offer consultations for large projects?</h3>
+                            <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden mt-4 text-wood">
+                            <p>Yes! We offer free consultations for projects over $5,000. Our design team can visit your space, discuss your needs, and provide detailed proposals. Contact us to schedule an in-person or virtual consultation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-wood-dark/30 backdrop-blur-lg border border-primary/30 rounded-xl p-6">
+                        <button class="faq-toggle w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                            <h3 class="text-lg font-semibold text-wood-light font-serif">How quickly do you respond to inquiries?</h3>
+                            <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden mt-4 text-wood">
+                            <p>We aim to respond to all inquiries within 4 hours during business days. WhatsApp messages typically receive responses within 1 hour, while email inquiries are answered within 24 hours. Complex custom project inquiries may take up to 48 hours for a detailed response.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-wood-dark/30 backdrop-blur-lg border border-primary/30 rounded-xl p-6">
+                        <button class="faq-toggle w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                            <h3 class="text-lg font-semibold text-wood-light font-serif">Can I visit your workshop to see work in progress?</h3>
+                            <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden mt-4 text-wood">
+                            <p>Absolutely! We encourage customers to visit our workshop. You can see your piece being crafted, meet the artisans working on your project, and experience our craftsmanship process firsthand. Please schedule your visit in advance for the best experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Premium furniture marketplace connecting customers with master craftsmen
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-primary"></i>
+                            Order Confirmation: +1234567890
+                        </p>
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-headset mr-2 text-primary"></i>
+                            Support & Complaints: +1234567891
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-2">&copy; 2026 FurniHub. All rights reserved.</p>
+                    <a href="admin-login.html" class="text-xs text-gray-500 hover:text-primary transition-colors duration-300">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleContactForm();
+        });
+        
+        function scheduleVisit() {
+            const message = `Hello! I'd like to schedule a visit to your workshop to discuss a furniture project. Please let me know your available times.`;
+            const whatsappUrl = `https://wa.me/1234567890?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>

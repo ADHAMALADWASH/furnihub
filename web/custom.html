@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Furniture - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Products</a>
+                        <a href="custom.html" class="text-primary font-medium">Custom</a>
+                        <a href="gallery.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Gallery</a>
+                        <a href="about.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">About</a>
+                        <a href="contact.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-black/95 backdrop-blur-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Products</a>
+                <a href="custom.html" class="block px-3 py-2 text-primary">Custom</a>
+                <a href="#contact" class="block px-3 py-2 text-white hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 min-h-screen">
+        <!-- Header Section -->
+        <section class="py-16 bg-gradient-to-r from-primary/10 to-secondary/5">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent" data-aos="fade-up">
+                    Custom Furniture Request
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
+                    Bring your vision to life with our expert craftsmen
+                </p>
+                
+                <!-- Deposit Policy Card -->
+                <div class="max-w-md mx-auto bg-gradient-to-r from-primary/20 to-secondary/10 border border-primary/30 rounded-2xl p-6 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="w-12 h-12 bg-primary/30 rounded-full flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-primary text-xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Deposit Policy</h3>
+                    <p class="text-primary font-semibold text-lg mb-1">50% deposit required</p>
+                    <p class="text-gray-400 text-sm">for custom and commercial projects</p>
+                    <div class="mt-3 pt-3 border-t border-primary/20">
+                        <p class="text-gray-400 text-sm">20% for ready-made items</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="py-16">
+            <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-3xl p-8 shadow-2xl" data-aos="fade-up">
+                    <form id="customForm" class="space-y-6">
+                        <!-- Personal Information -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="customerName" class="block text-sm font-medium text-gray-300">
+                                    <i class="fas fa-user mr-2 text-primary"></i>Your Name *
+                                </label>
+                                <input type="text" id="customerName" name="customerName" required
+                                    class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300"
+                                    placeholder="Enter your full name">
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <label for="phoneNumber" class="block text-sm font-medium text-gray-300">
+                                    <i class="fas fa-phone mr-2 text-primary"></i>Phone Number *
+                                </label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" required
+                                    class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300"
+                                    placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+
+                        <!-- Furniture Category -->
+                        <div class="space-y-2">
+                            <label for="furnitureCategory" class="block text-sm font-medium text-gray-300">
+                                <i class="fas fa-tags mr-2 text-primary"></i>Furniture Category *
+                            </label>
+                            <div class="relative">
+                                <select id="furnitureCategory" name="furnitureCategory" required
+                                    class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-xl text-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300 appearance-none cursor-pointer">
+                                    <option value="">Select Category</option>
+                                    <option value="antiques">Antiques</option>
+                                    <option value="dining">Dining Room</option>
+                                    <option value="bedrooms">Bedroom</option>
+                                    <option value="living">Living Room</option>
+                                    <option value="chairs">Chairs & Accessories</option>
+                                    <option value="commercial">Café & Commercial</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
+                                    <i class="fas fa-chevron-down text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reference Image -->
+                        <div class="space-y-2">
+                            <label for="referenceImage" class="block text-sm font-medium text-gray-300">
+                                <i class="fas fa-image mr-2 text-primary"></i>Reference Image
+                            </label>
+                            <div class="relative">
+                                <input type="file" id="referenceImage" name="referenceImage" accept="image/*"
+                                    class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-xl text-white file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-secondary file:cursor-pointer focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300">
+                                <p class="text-gray-400 text-sm mt-2">
+                                    <i class="fas fa-info-circle mr-1"></i>
+                                    Upload an image of your desired design (optional)
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Special Requirements -->
+                        <div class="space-y-2">
+                            <label for="specialRequirements" class="block text-sm font-medium text-gray-300">
+                                <i class="fas fa-edit mr-2 text-primary"></i>Notes & Special Requirements
+                            </label>
+                            <textarea id="specialRequirements" name="specialRequirements" rows="5"
+                                class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300 resize-none"
+                                placeholder="Describe your requirements, dimensions, materials, colors, style preferences, etc."></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-6">
+                            <button type="submit" class="w-full group relative px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-primary/25 focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                <span class="relative z-10 flex items-center justify-center">
+                                    <i class="fab fa-whatsapp mr-3 text-xl"></i>
+                                    Send WhatsApp Request
+                                </span>
+                                <div class="absolute inset-0 bg-gradient-to-r from-secondary to-primary rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Info Text -->
+                    <div class="mt-8 text-center">
+                        <div class="inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/20 rounded-full">
+                            <i class="fab fa-whatsapp text-primary mr-2"></i>
+                            <p class="text-gray-300 text-sm">
+                                Your request will be sent via WhatsApp for direct communication
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Steps -->
+        <section class="py-16 bg-gradient-to-r from-primary/5 to-secondary/5">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        How It Works
+                    </h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        Simple steps to get your custom furniture made
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-white font-bold text-xl">1</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Submit Request</h3>
+                        <p class="text-gray-400 text-sm">Fill out the form with your requirements</p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-white font-bold text-xl">2</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Get Quote</h3>
+                        <p class="text-gray-400 text-sm">Receive detailed pricing via WhatsApp</p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-white font-bold text-xl">3</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Pay Deposit</h3>
+                        <p class="text-gray-400 text-sm">Secure your order with 50% deposit</p>
+                    </div>
+                    
+                    <div class="text-center group" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-white font-bold text-xl">4</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Receive Furniture</h3>
+                        <p class="text-gray-400 text-sm">Get your custom piece delivered</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Options -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        Customization Options
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Make it uniquely yours with our extensive customization options
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-ruler-combined text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Custom Dimensions</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Perfect fit for your space with precise measurements. We accommodate any size requirements for your unique needs.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-tree text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Material Selection</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Choose from premium hardwoods, metals, and sustainable materials. Each option offers unique characteristics and beauty.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-palette text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Finish & Color</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Wide range of stains, paints, and finishes. Match your existing décor or create a bold statement piece.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-cogs text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Hardware Options</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Premium handles, hinges, and mechanisms. Choose from modern, traditional, or vintage-style hardware.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="500">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-chair text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Upholstery</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Premium fabrics and leather options. From luxurious velvet to durable commercial-grade materials.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="600">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-magic text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Special Features</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Built-in storage, LED lighting, charging ports, and other modern conveniences integrated seamlessly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Custom Projects -->
+        <section class="py-20 bg-gradient-to-r from-primary/5 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        Popular Custom Projects
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Get inspired by these popular custom furniture requests
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-xl p-6 text-center" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-bed text-3xl text-primary mb-4"></i>
+                        <h4 class="text-white font-semibold mb-2">Platform Beds</h4>
+                        <p class="text-gray-400 text-sm">Custom-sized beds with built-in storage and modern aesthetics</p>
+                    </div>
+                    
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-xl p-6 text-center" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-tv text-3xl text-primary mb-4"></i>
+                        <h4 class="text-white font-semibold mb-2">Entertainment Centers</h4>
+                        <p class="text-gray-400 text-sm">Wall-mounted or floor units with cable management</p>
+                    </div>
+                    
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-xl p-6 text-center" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-utensils text-3xl text-primary mb-4"></i>
+                        <h4 class="text-white font-semibold mb-2">Kitchen Islands</h4>
+                        <p class="text-gray-400 text-sm">Functional islands with seating and storage solutions</p>
+                    </div>
+                    
+                    <div class="bg-black/20 backdrop-blur-sm border border-primary/20 rounded-xl p-6 text-center" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-book text-3xl text-primary mb-4"></i>
+                        <h4 class="text-white font-semibold mb-2">Built-in Shelving</h4>
+                        <p class="text-gray-400 text-sm">Floor-to-ceiling bookcases and display units</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        Frequently Asked Questions
+                    </h2>
+                    <p class="text-xl text-gray-400">
+                        Everything you need to know about custom furniture
+                    </p>
+                </div>
+                
+                <div class="space-y-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-xl p-6">
+                        <button class="faq-toggle w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                            <h3 class="text-lg font-semibold text-white">How long does custom furniture take to make?</h3>
+                            <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden mt-4 text-gray-400">
+                            <p>Typical turnaround time is 4-8 weeks depending on complexity and materials. We provide regular updates throughout the process and will give you an accurate timeline after reviewing your specifications.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-xl p-6">
+                        <button class="faq-toggle w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                            <h3 class="text-lg font-semibold text-white">What materials do you work with?</h3>
+                            <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden mt-4 text-gray-400">
+                            <p>We work with premium hardwoods (oak, maple, walnut, cherry), metals (steel, aluminum), and sustainable materials. All materials are sourced from trusted suppliers and meet quality standards.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-xl p-6">
+                        <button class="faq-toggle w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                            <h3 class="text-lg font-semibold text-white">Do you provide design consultation?</h3>
+                            <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden mt-4 text-gray-400">
+                            <p>Yes! Our experienced designers can help refine your ideas, suggest improvements, and ensure your custom piece fits perfectly in your space. Consultation is included in the service.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 backdrop-blur-lg border border-primary/20 rounded-xl p-6">
+                        <button class="faq-toggle w-full text-left flex items-center justify-between" onclick="toggleFAQ(this)">
+                            <h3 class="text-lg font-semibold text-white">What's included in the warranty?</h3>
+                            <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden mt-4 text-gray-400">
+                            <p>All custom furniture comes with a 2-year warranty covering craftsmanship defects and structural issues. We also provide care instructions and maintenance support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Premium furniture marketplace connecting customers with master craftsmen
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-primary"></i>
+                            Order Confirmation: +1234567890
+                        </p>
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-headset mr-2 text-primary"></i>
+                            Support & Complaints: +1234567891
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-2">&copy; 2026 FurniHub. All rights reserved.</p>
+                    <a href="admin-login.html" class="text-xs text-gray-500 hover:text-primary transition-colors duration-300">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        document.getElementById('customForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Redirect to order form for custom products
+            const params = new URLSearchParams({
+                productId: 'custom',
+                type: 'custom'
+            });
+            
+            window.location.href = `order-form.html?${params.toString()}`;
+        });
+    </script>
+</body>
+</html>

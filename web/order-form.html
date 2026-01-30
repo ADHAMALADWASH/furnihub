@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Products</a>
+                        <a href="custom.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Custom</a>
+                        <a href="gallery.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Gallery</a>
+                        <a href="about.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">About</a>
+                        <a href="contact.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-black/95 backdrop-blur-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Products</a>
+                <a href="custom.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Custom</a>
+                <a href="gallery.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Gallery</a>
+                <a href="about.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 min-h-screen">
+        <!-- Header Section -->
+        <section class="py-16 bg-gradient-to-r from-primary/10 to-secondary/5">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent" data-aos="fade-up">
+                    Complete Your Order
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                    Fill in your details to place your furniture order
+                </p>
+            </div>
+        </section>
+
+        <!-- Order Form Section -->
+        <section class="py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Product Summary -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl sticky top-24" data-aos="fade-right">
+                            <h3 class="text-xl font-bold text-white mb-6">Order Summary</h3>
+                            
+                            <div id="productSummary" class="space-y-4">
+                                <!-- Product details will be loaded here -->
+                            </div>
+                            
+                            <div class="border-t border-gray-700 pt-4 mt-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-400">Subtotal:</span>
+                                    <span id="subtotal" class="text-white font-semibold">$0.00</span>
+                                </div>
+                                <div id="depositRow" class="flex justify-between items-center mb-2 hidden">
+                                    <span class="text-gray-400">Deposit Required (20%):</span>
+                                    <span id="depositAmount" class="text-primary font-bold">$0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center text-lg font-bold">
+                                    <span class="text-white">Total to Pay:</span>
+                                    <span id="totalAmount" class="text-primary">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Form -->
+                    <div class="lg:col-span-2">
+                        <form id="orderForm" class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-8 shadow-2xl" data-aos="fade-left">
+                            <h3 class="text-2xl font-bold text-white mb-8">Customer Information</h3>
+                            
+                            <!-- Personal Information -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-gray-300 text-sm font-medium mb-2">Full Name *</label>
+                                    <input type="text" id="customerName" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors duration-300">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-300 text-sm font-medium mb-2">Phone Number *</label>
+                                    <input type="tel" id="customerPhone" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors duration-300" placeholder="+20 123 456 7890">
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-gray-300 text-sm font-medium mb-2">Email Address</label>
+                                <input type="email" id="customerEmail" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors duration-300" placeholder="your@email.com">
+                            </div>
+
+                            <!-- Location Information -->
+                            <h4 class="text-xl font-bold text-white mb-4">Delivery Address</h4>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-gray-300 text-sm font-medium mb-2">Country *</label>
+                                    <select id="customerCountry" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary transition-colors duration-300">
+                                        <option value="">Select Country</option>
+                                        <option value="egypt">Egypt</option>
+                                        <option value="saudi">Saudi Arabia</option>
+                                        <option value="uae">United Arab Emirates</option>
+                                        <option value="kuwait">Kuwait</option>
+                                        <option value="qatar">Qatar</option>
+                                        <option value="bahrain">Bahrain</option>
+                                        <option value="oman">Oman</option>
+                                        <option value="jordan">Jordan</option>
+                                        <option value="lebanon">Lebanon</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-300 text-sm font-medium mb-2">Governorate/State *</label>
+                                    <select id="customerGovernorate" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary transition-colors duration-300">
+                                        <option value="">Select Governorate</option>
+                                        <!-- Options will be populated based on country selection -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-gray-300 text-sm font-medium mb-2">Full Address *</label>
+                                <textarea id="customerAddress" required rows="3" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors duration-300 resize-none" placeholder="Street address, building number, apartment, etc."></textarea>
+                            </div>
+
+                            <!-- Payment Method (Only for unready products) -->
+                            <div id="paymentSection" class="hidden">
+                                <h4 class="text-xl font-bold text-white mb-4">Payment Method</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                    <label class="flex items-center p-4 bg-black/30 border border-gray-600 rounded-lg cursor-pointer hover:border-primary transition-colors duration-300">
+                                        <input type="radio" name="paymentMethod" value="vodafone_cash" class="mr-3 w-4 h-4 text-primary bg-black border-gray-600 focus:ring-primary">
+                                        <div>
+                                            <div class="text-white font-medium">Vodafone Cash</div>
+                                            <div class="text-gray-400 text-sm">Pay 20% deposit now</div>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center p-4 bg-black/30 border border-gray-600 rounded-lg cursor-pointer hover:border-primary transition-colors duration-300">
+                                        <input type="radio" name="paymentMethod" value="bank_transfer" class="mr-3 w-4 h-4 text-primary bg-black border-gray-600 focus:ring-primary">
+                                        <div>
+                                            <div class="text-white font-medium">Bank Transfer</div>
+                                            <div class="text-gray-400 text-sm">Pay 20% deposit now</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Special Instructions -->
+                            <div class="mb-8">
+                                <label class="block text-gray-300 text-sm font-medium mb-2">Special Instructions</label>
+                                <textarea id="specialInstructions" rows="3" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors duration-300 resize-none" placeholder="Any special delivery instructions or notes..."></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <button type="button" onclick="window.history.back()" class="flex-1 px-8 py-4 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors duration-300 font-semibold">
+                                    <i class="fas fa-arrow-left mr-2"></i>Back
+                                </button>
+                                <button type="submit" class="flex-1 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-lg hover:from-secondary hover:to-primary transition-all duration-300 font-semibold transform hover:scale-105 shadow-lg">
+                                    <i class="fas fa-shopping-cart mr-2"></i>
+                                    <span id="submitButtonText">Place Order</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Premium furniture marketplace connecting customers with master craftsmen
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-primary"></i>
+                            Order Confirmation: +1234567890
+                        </p>
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-headset mr-2 text-primary"></i>
+                            Support & Complaints: +1234567891
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-2">&copy; 2026 FurniHub. All rights reserved.</p>
+                    <a href="admin-login.html" class="text-xs text-gray-500 hover:text-primary transition-colors duration-300">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Governorate data
+        const governorateData = {
+            egypt: [
+                'Cairo', 'Alexandria', 'Giza', 'Shubra El Kheima', 'Port Said', 'Suez',
+                'Luxor', 'Mansoura', 'El Mahalla El Kubra', 'Tanta', 'Asyut', 'Ismailia',
+                'Fayyum', 'Zagazig', 'Aswan', 'Damietta', 'Damanhur', 'Minya', 'Beni Suef',
+                'Hurghada', 'Qena', 'Sohag', 'Shibin El Kom', 'Banha', 'Kafr El Sheikh',
+                'Arish', 'Mallawi', 'Bilbays', 'Marsa Matruh', 'Idfu'
+            ],
+            saudi: [
+                'Riyadh', 'Jeddah', 'Mecca', 'Medina', 'Dammam', 'Khobar', 'Dhahran',
+                'Taif', 'Buraidah', 'Tabuk', 'Hail', 'Abha', 'Khamis Mushait', 'Najran',
+                'Jazan', 'Yanbu', 'Al Jubail', 'Arar', 'Sakaka', 'Qatif'
+            ],
+            uae: [
+                'Dubai', 'Abu Dhabi', 'Sharjah', 'Al Ain', 'Ajman', 'Ras Al Khaimah',
+                'Fujairah', 'Umm Al Quwain', 'Khor Fakkan', 'Dibba Al Fujairah'
+            ],
+            kuwait: ['Kuwait City', 'Hawalli', 'Farwaniya', 'Mubarak Al Kabeer', 'Ahmadi', 'Jahra'],
+            qatar: ['Doha', 'Al Rayyan', 'Umm Salal', 'Al Khor', 'Al Wakrah', 'Dukhan'],
+            bahrain: ['Manama', 'Riffa', 'Muharraq', 'Hamad Town', 'Isa Town', 'Sitra'],
+            oman: ['Muscat', 'Salalah', 'Sohar', 'Nizwa', 'Sur', 'Rustaq', 'Buraimi'],
+            jordan: ['Amman', 'Zarqa', 'Irbid', 'Russeifa', 'Wadi Al Sir', 'Aqaba', 'Madaba'],
+            lebanon: ['Beirut', 'Tripoli', 'Sidon', 'Tyre', 'Nabatieh', 'Jounieh', 'Zahle']
+        };
+
+        // Update governorates based on country selection
+        document.getElementById('customerCountry').addEventListener('change', function() {
+            const country = this.value;
+            const governorateSelect = document.getElementById('customerGovernorate');
+            
+            governorateSelect.innerHTML = '<option value="">Select Governorate</option>';
+            
+            if (country && governorateData[country]) {
+                governorateData[country].forEach(gov => {
+                    const option = document.createElement('option');
+                    option.value = gov.toLowerCase().replace(/\s+/g, '_');
+                    option.textContent = gov;
+                    governorateSelect.appendChild(option);
+                });
+            }
+        });
+
+        // Load product data and initialize form
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderData();
+        });
+
+        function loadOrderData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('productId');
+            const orderType = urlParams.get('type') || 'ready'; // ready, unready, custom
+            
+            if (!productId) {
+                showNotification('No product selected', 'error');
+                setTimeout(() => window.location.href = 'products.html', 2000);
+                return;
+            }
+
+            // Load product data (this would normally come from API)
+            loadProductData(productId, orderType);
+        }
+
+        async function loadProductData(productId, orderType) {
+            try {
+                if (productId === 'custom') {
+                    // Custom product
+                    const customProduct = {
+                        id: 'custom',
+                        name: 'Custom Furniture Request',
+                        product_code: 'CUSTOM',
+                        price: 0,
+                        image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300',
+                        category: 'Custom Design',
+                        material: 'To be determined',
+                        dimensions: 'Custom specifications'
+                    };
+                    
+                    displayProductSummary(customProduct, 'custom');
+                    setupPaymentSection('custom', 0);
+                    return;
+                }
+                
+                // For real products, fetch from API
+                const response = await fetch(`/api/products/${productId}`);
+                if (response.ok) {
+                    const product = await response.json();
+                    displayProductSummary(product, orderType);
+                    setupPaymentSection(orderType, product.price);
+                } else {
+                    // Fallback to sample data
+                    const sampleProduct = {
+                        id: productId,
+                        name: 'Classic Oak Dining Table',
+                        product_code: 'FH-DIN-001',
+                        price: orderType === 'custom' ? 0 : 1200.00,
+                        image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300',
+                        category: 'Dining Room',
+                        material: 'Oak',
+                        dimensions: '180cm x 90cm x 75cm'
+                    };
+
+                    displayProductSummary(sampleProduct, orderType);
+                    setupPaymentSection(orderType, sampleProduct.price);
+                }
+                
+            } catch (error) {
+                console.error('Error loading product data:', error);
+                showNotification('Error loading product data', 'error');
+            }
+        }
+
+        function displayProductSummary(product, orderType) {
+            const summaryContainer = document.getElementById('productSummary');
+            
+            summaryContainer.innerHTML = `
+                <div class="flex items-start space-x-4">
+                    <img src="${product.image}" alt="${product.name}" class="w-20 h-20 object-cover rounded-lg border border-gray-600">
+                    <div class="flex-1">
+                        <h4 class="text-white font-semibold mb-1">${product.name}</h4>
+                        <p class="text-gray-400 text-sm mb-1">Code: ${product.product_code}</p>
+                        <p class="text-gray-400 text-sm mb-1">${product.category}</p>
+                        <p class="text-gray-400 text-sm">${product.material} • ${product.dimensions}</p>
+                        ${orderType === 'custom' ? 
+                            '<p class="text-primary text-sm font-medium mt-2">Custom Order - Price TBD</p>' :
+                            `<p class="text-primary font-bold mt-2">$${product.price.toFixed(2)}</p>`
+                        }
+                    </div>
+                </div>
+                ${orderType !== 'ready' ? `
+                    <div class="mt-4 p-3 bg-primary/10 border border-primary/30 rounded-lg">
+                        <p class="text-primary text-sm font-medium">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            ${orderType === 'custom' ? 
+                                'Custom order - We will contact you with pricing details' :
+                                'Unready product - 20% deposit required to start production'
+                            }
+                        </p>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function setupPaymentSection(orderType, price) {
+            const paymentSection = document.getElementById('paymentSection');
+            const depositRow = document.getElementById('depositRow');
+            const subtotal = document.getElementById('subtotal');
+            const depositAmount = document.getElementById('depositAmount');
+            const totalAmount = document.getElementById('totalAmount');
+            const submitButtonText = document.getElementById('submitButtonText');
+
+            if (orderType === 'custom') {
+                // Custom orders - no payment, just contact
+                paymentSection.classList.add('hidden');
+                depositRow.classList.add('hidden');
+                subtotal.textContent = 'Quote Required';
+                totalAmount.textContent = 'TBD';
+                submitButtonText.textContent = 'Submit Request';
+            } else if (orderType === 'unready') {
+                // Unready products - 20% deposit required
+                paymentSection.classList.remove('hidden');
+                depositRow.classList.remove('hidden');
+                const deposit = price * 0.2;
+                subtotal.textContent = `$${price.toFixed(2)}`;
+                depositAmount.textContent = `$${deposit.toFixed(2)}`;
+                totalAmount.textContent = `$${deposit.toFixed(2)}`;
+                submitButtonText.textContent = 'Pay Deposit & Order';
+            } else {
+                // Ready products - no payment required initially
+                paymentSection.classList.add('hidden');
+                depositRow.classList.add('hidden');
+                subtotal.textContent = `$${price.toFixed(2)}`;
+                totalAmount.textContent = '$0.00 (Pay on Delivery)';
+                submitButtonText.textContent = 'Place Order';
+            }
+        }
+
+        // Form submission
+        document.getElementById('orderForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const orderData = {
+                customerName: formData.get('customerName') || document.getElementById('customerName').value,
+                customerPhone: formData.get('customerPhone') || document.getElementById('customerPhone').value,
+                customerEmail: formData.get('customerEmail') || document.getElementById('customerEmail').value,
+                customerCountry: formData.get('customerCountry') || document.getElementById('customerCountry').value,
+                customerGovernorate: formData.get('customerGovernorate') || document.getElementById('customerGovernorate').value,
+                customerAddress: formData.get('customerAddress') || document.getElementById('customerAddress').value,
+                paymentMethod: formData.get('paymentMethod'),
+                specialInstructions: formData.get('specialInstructions') || document.getElementById('specialInstructions').value,
+                productId: new URLSearchParams(window.location.search).get('productId'),
+                orderType: new URLSearchParams(window.location.search).get('type') || 'ready'
+            };
+
+            // Validate required fields
+            if (!orderData.customerName || !orderData.customerPhone || !orderData.customerCountry || 
+                !orderData.customerGovernorate || !orderData.customerAddress) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            // Validate payment method for unready products
+            if (orderData.orderType === 'unready' && !orderData.paymentMethod) {
+                showNotification('Please select a payment method', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(orderData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Redirect to order pending page
+                    window.location.href = `order-pending.html?orderNumber=${result.orderNumber}&type=${orderData.orderType}`;
+                } else {
+                    showNotification(result.error || 'Failed to place order', 'error');
+                }
+            } catch (error) {
+                console.error('Error placing order:', error);
+                showNotification('Failed to place order. Please try again.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

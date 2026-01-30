@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .file-upload-button {
+            transition: all 0.3s ease;
+        }
+        .file-upload-button:hover {
+            background-color: rgba(55, 65, 81, 1);
+            border-color: #dc2626;
+        }
+        .image-preview {
+            border: 2px dashed #374151;
+            border-radius: 8px;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Price Range Slider Styling */
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #374151;
+            outline: none;
+            border-radius: 4px;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #dc2626;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #1a1a1a;
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #dc2626;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #1a1a1a;
+        }
+        
+        .slider::-webkit-slider-thumb:hover {
+            background: #991b1b;
+        }
+        
+        .slider::-moz-range-thumb:hover {
+            background: #991b1b;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </a>
+                    <span class="ml-4 px-3 py-1 bg-primary/20 text-primary text-sm rounded-full">Admin</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Products</a>
+                        <button onclick="logout()" class="text-white hover:text-primary transition-colors duration-300 font-medium">
+                            <i class="fas fa-sign-out-alt mr-1"></i>Logout
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-black/95 backdrop-blur-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Products</a>
+                <button onclick="logout()" class="block w-full text-left px-3 py-2 text-white hover:text-primary transition-colors">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 min-h-screen">
+        <!-- Header Section -->
+        <section class="py-16 bg-gradient-to-r from-primary/10 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent" data-aos="fade-up">
+                    Admin Dashboard
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                    Manage your furniture marketplace
+                </p>
+            </div>
+        </section>
+
+        <!-- Admin Navigation Tabs -->
+        <section class="py-8 bg-gradient-to-r from-black/20 to-primary/10 border-b border-primary/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up">
+                    <button onclick="switchAdminTab('dashboard')" class="admin-tab active px-6 py-3 bg-primary text-white rounded-lg hover:bg-secondary transition-colors duration-300 border border-primary/30 font-medium">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </button>
+                    <button onclick="switchAdminTab('products')" class="admin-tab px-6 py-3 bg-black/30 text-gray-300 hover:bg-primary hover:text-white transition-colors duration-300 border border-primary/30 font-medium">
+                        <i class="fas fa-boxes mr-2"></i>Products
+                    </button>
+                    <button onclick="switchAdminTab('hot-offers')" class="admin-tab px-6 py-3 bg-black/30 text-gray-300 hover:bg-primary hover:text-white transition-colors duration-300 border border-primary/30 font-medium">
+                        <i class="fas fa-fire mr-2"></i>Hot Offers
+                    </button>
+                    <button onclick="switchAdminTab('orders')" class="admin-tab px-6 py-3 bg-black/30 text-gray-300 hover:bg-primary hover:text-white transition-colors duration-300 border border-primary/30 font-medium">
+                        <i class="fas fa-shopping-cart mr-2"></i>Orders
+                    </button>
+                    <button onclick="switchAdminTab('custom-products')" class="admin-tab px-6 py-3 bg-black/30 text-gray-300 hover:bg-primary hover:text-white transition-colors duration-300 border border-primary/30 font-medium">
+                        <i class="fas fa-hammer mr-2"></i>Custom Products
+                    </button>
+                    <button onclick="switchAdminTab('gallery')" class="admin-tab px-6 py-3 bg-black/30 text-gray-300 hover:bg-primary hover:text-white transition-colors duration-300 border border-primary/30 font-medium">
+                        <i class="fas fa-images mr-2"></i>Gallery
+                    </button>
+                    <button onclick="switchAdminTab('analytics')" class="admin-tab px-6 py-3 bg-black/30 text-gray-300 hover:bg-primary hover:text-white transition-colors duration-300 border border-primary/30 font-medium">
+                        <i class="fas fa-chart-line mr-2"></i>Analytics
+                    </button>
+                    <button onclick="switchAdminTab('settings')" class="admin-tab px-6 py-3 bg-black/30 text-gray-300 hover:bg-primary hover:text-white transition-colors duration-300 border border-primary/30 font-medium">
+                        <i class="fas fa-cog mr-2"></i>Settings
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Content -->
+        <section class="py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="admin-content">
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12" data-aos="fade-up">
+                        <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm font-medium">Total Orders</p>
+                                    <p class="text-3xl font-bold text-white">156</p>
+                                    <p class="text-green-400 text-sm">+12% from last month</p>
+                                </div>
+                                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-shopping-cart text-primary text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm font-medium">Revenue</p>
+                                    <p class="text-3xl font-bold text-white">$24,580</p>
+                                    <p class="text-green-400 text-sm">+8% from last month</p>
+                                </div>
+                                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-dollar-sign text-primary text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm font-medium">Products</p>
+                                    <p class="text-3xl font-bold text-white">89</p>
+                                    <p class="text-blue-400 text-sm">5 new this week</p>
+                                </div>
+                                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-boxes text-primary text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm font-medium">Customers</p>
+                                    <p class="text-3xl font-bold text-white">342</p>
+                                    <p class="text-green-400 text-sm">+15% from last month</p>
+                                </div>
+                                <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-primary text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Recent Orders -->
+                        <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl" data-aos="fade-up" data-aos-delay="100">
+                            <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                                <i class="fas fa-clock mr-2 text-primary"></i>Recent Orders
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-dark/50 rounded-lg border border-gray-700">
+                                    <div>
+                                        <p class="text-white font-medium">Order #FH20241201001</p>
+                                        <p class="text-gray-400 text-sm">John Smith - Dining Table Set</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-600/20 text-green-400 text-sm rounded-full">Confirmed</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-dark/50 rounded-lg border border-gray-700">
+                                    <div>
+                                        <p class="text-white font-medium">Order #FH20241201002</p>
+                                        <p class="text-gray-400 text-sm">Sarah Johnson - Custom Wardrobe</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-yellow-600/20 text-yellow-400 text-sm rounded-full">Pending</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-dark/50 rounded-lg border border-gray-700">
+                                    <div>
+                                        <p class="text-white font-medium">Order #FH20241201003</p>
+                                        <p class="text-gray-400 text-sm">Mike Davis - Office Desk</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-blue-600/20 text-blue-400 text-sm rounded-full">In Production</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl" data-aos="fade-up" data-aos-delay="200">
+                            <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                                <i class="fas fa-bolt mr-2 text-primary"></i>Quick Actions
+                            </h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button onclick="switchAdminTab('products')" class="p-4 bg-primary/20 hover:bg-primary/30 rounded-lg border border-primary/30 transition-colors duration-300 text-center">
+                                    <i class="fas fa-plus text-primary text-2xl mb-2"></i>
+                                    <p class="text-white font-medium">Add Product</p>
+                                </button>
+                                <button onclick="switchAdminTab('orders')" class="p-4 bg-primary/20 hover:bg-primary/30 rounded-lg border border-primary/30 transition-colors duration-300 text-center">
+                                    <i class="fas fa-eye text-primary text-2xl mb-2"></i>
+                                    <p class="text-white font-medium">View Orders</p>
+                                </button>
+                                <button onclick="switchAdminTab('gallery')" class="p-4 bg-primary/20 hover:bg-primary/30 rounded-lg border border-primary/30 transition-colors duration-300 text-center">
+                                    <i class="fas fa-images text-primary text-2xl mb-2"></i>
+                                    <p class="text-white font-medium">Manage Gallery</p>
+                                </button>
+                                <button onclick="switchAdminTab('settings')" class="p-4 bg-primary/20 hover:bg-primary/30 rounded-lg border border-primary/30 transition-colors duration-300 text-center">
+                                    <i class="fas fa-cog text-primary text-2xl mb-2"></i>
+                                    <p class="text-white font-medium">Settings</p>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div id="products-tab" class="admin-content hidden">
+                    <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl" data-aos="fade-up">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold text-white">Product Management</h3>
+                            <button onclick="showAddProductModal()" class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                                <i class="fas fa-plus mr-2"></i>Add New Product
+                            </button>
+                        </div>
+                        
+                        <!-- Product List -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="border-b border-gray-700">
+                                        <th class="pb-3 text-gray-300 font-medium">Product</th>
+                                        <th class="pb-3 text-gray-300 font-medium">Category</th>
+                                        <th class="pb-3 text-gray-300 font-medium">Price</th>
+                                        <th class="pb-3 text-gray-300 font-medium">Stock</th>
+                                        <th class="pb-3 text-gray-300 font-medium">Status</th>
+                                        <th class="pb-3 text-gray-300 font-medium">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-white">
+                                    <tr class="border-b border-gray-800">
+                                        <td class="py-4">
+                                            <div class="flex items-center">
+                                                <div class="w-12 h-12 bg-gray-700 rounded-lg mr-3"></div>
+                                                <div>
+                                                    <p class="font-medium">Classic Oak Dining Table</p>
+                                                    <p class="text-gray-400 text-sm">Handcrafted oak table</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 text-gray-300">Dining</td>
+                                        <td class="py-4 text-gray-300">$1,200</td>
+                                        <td class="py-4 text-gray-300">5</td>
+                                        <td class="py-4">
+                                            <span class="px-3 py-1 bg-green-600/20 text-green-400 text-sm rounded-full">Active</span>
+                                        </td>
+                                        <td class="py-4">
+                                            <button class="text-primary hover:text-secondary mr-3">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-red-400 hover:text-red-300">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b border-gray-800">
+                                        <td class="py-4">
+                                            <div class="flex items-center">
+                                                <div class="w-12 h-12 bg-gray-700 rounded-lg mr-3"></div>
+                                                <div>
+                                                    <p class="font-medium">Modern Leather Sofa</p>
+                                                    <p class="text-gray-400 text-sm">3-seater leather sofa</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 text-gray-300">Living Room</td>
+                                        <td class="py-4 text-gray-300">$2,500</td>
+                                        <td class="py-4 text-gray-300">3</td>
+                                        <td class="py-4">
+                                            <span class="px-3 py-1 bg-green-600/20 text-green-400 text-sm rounded-full">Active</span>
+                                        </td>
+                                        <td class="py-4">
+                                            <button class="text-primary hover:text-secondary mr-3">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-red-400 hover:text-red-300">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hot Offers Tab -->
+                <div id="hot-offers-tab" class="admin-content hidden">
+                    <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl" data-aos="fade-up">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold text-white">Hot Offers Management</h3>
+                            <button onclick="showAddOfferModal()" class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                                <i class="fas fa-plus mr-2"></i>Add New Offer
+                            </button>
+                        </div>
+                        
+                        <!-- Hot Offers List -->
+                        <div id="hotOffersList" class="space-y-4">
+                            <!-- Hot offers will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="orders-tab" class="admin-content hidden">
+                    <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl" data-aos="fade-up">
+                        <h3 class="text-2xl font-bold text-white mb-6">Order Management</h3>
+                        
+                        <!-- Order Filters -->
+                        <div class="flex flex-wrap gap-4 mb-6">
+                            <select id="orderStatusFilter" class="px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                                <option value="">All Orders</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="in_production">In Production</option>
+                                <option value="ready">Ready</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                            <input type="date" id="orderDateFilter" class="px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                            <button onclick="filterOrders()" class="px-6 py-2 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                                <i class="fas fa-search mr-2"></i>Search
+                            </button>
+                        </div>
+                        
+                        <!-- Orders List -->
+                        <div id="ordersList" class="space-y-4">
+                            <!-- Sample orders for demonstration -->
+                            <div class="p-4 bg-dark/50 rounded-lg border border-gray-700">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <h4 class="text-white font-medium">Order #AD1001</h4>
+                                        <p class="text-gray-400 text-sm">Ahmed Mohamed • ahmed@email.com • +201234567890</p>
+                                        <p class="text-gray-400 text-sm">Location: Cairo, Egypt</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-1 bg-yellow-600/20 text-yellow-400 text-sm rounded-full">Pending</span>
+                                        <select onchange="updateOrderStatus(1, this.value)" class="px-3 py-1 bg-dark border border-gray-600 rounded text-white text-sm">
+                                            <option value="pending" selected>Pending</option>
+                                            <option value="confirmed">Confirmed</option>
+                                            <option value="in_production">In Production</option>
+                                            <option value="ready">Ready</option>
+                                            <option value="delivered">Delivered</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                                    <div>
+                                        <p class="text-gray-400">Product:</p>
+                                        <p class="text-white">Classic Oak Dining Table</p>
+                                        <p class="text-gray-500 text-xs">Code: FH-DIN-001</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400">Order Type:</p>
+                                        <p class="text-white">Ready Product</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400">Total Amount:</p>
+                                        <p class="text-white">$1,200.00</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400">Order Date:</p>
+                                        <p class="text-white">Jan 30, 2026</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 mt-4">
+                                    <button onclick="viewOrderDetails(1)" class="px-4 py-2 bg-primary hover:bg-secondary text-white text-sm rounded transition-colors duration-300">
+                                        View Details
+                                    </button>
+                                    <button onclick="contactCustomer('+201234567890', 'AD1001')" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white text-sm rounded transition-colors duration-300">
+                                        <i class="fab fa-whatsapp mr-1"></i>Contact
+                                    </button>
+                                    <button onclick="closeOrder(1)" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-sm rounded transition-colors duration-300">
+                                        Close Order
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-dark/50 rounded-lg border border-gray-700">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <h4 class="text-white font-medium">Order #AD1002</h4>
+                                        <p class="text-gray-400 text-sm">Fatma Ali • fatma@email.com • +201987654321</p>
+                                        <p class="text-gray-400 text-sm">Location: Alexandria, Egypt</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-1 bg-blue-600/20 text-blue-400 text-sm rounded-full">In Production</span>
+                                        <select onchange="updateOrderStatus(2, this.value)" class="px-3 py-1 bg-dark border border-gray-600 rounded text-white text-sm">
+                                            <option value="pending">Pending</option>
+                                            <option value="confirmed">Confirmed</option>
+                                            <option value="in_production" selected>In Production</option>
+                                            <option value="ready">Ready</option>
+                                            <option value="delivered">Delivered</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                                    <div>
+                                        <p class="text-gray-400">Product:</p>
+                                        <p class="text-white">Modern Leather Sofa</p>
+                                        <p class="text-gray-500 text-xs">Code: FH-LIV-002</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400">Order Type:</p>
+                                        <p class="text-yellow-400">Unready Product</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400">Total Amount:</p>
+                                        <p class="text-white">$2,500.00</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400">Deposit Paid:</p>
+                                        <p class="text-green-400">$500.00 (20%)</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 mt-4">
+                                    <button onclick="viewOrderDetails(2)" class="px-4 py-2 bg-primary hover:bg-secondary text-white text-sm rounded transition-colors duration-300">
+                                        View Details
+                                    </button>
+                                    <button onclick="contactCustomer('+201987654321', 'AD1002')" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white text-sm rounded transition-colors duration-300">
+                                        <i class="fab fa-whatsapp mr-1"></i>Contact
+                                    </button>
+                                    <button onclick="closeOrder(2)" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-sm rounded transition-colors duration-300">
+                                        Close Order
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-dark/50 rounded-lg border border-gray-700">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <h4 class="text-white font-medium">Order #AD1003</h4>
+                                        <p class="text-gray-400 text-sm">Omar Hassan • omar@email.com • +201555666777</p>
+                                        <p class="text-gray-400 text-sm">Location: Giza, Egypt</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-1 bg-purple-600/20 text-purple-400 text-sm rounded-full">Custom Order</span>
+                                        <select onchange="updateOrderStatus(3, this.value)" class="px-3 py-1 bg-dark border border-gray-600 rounded text-white text-sm">
+                                            <option value="pending" selected>Pending</option>
+                                            <option value="confirmed">Confirmed</option>
+                                            <option value="in_production">In Production</option>
+                                            <option value="ready">Ready</option>
+                                            <option value="delivered">Delivered</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                                    <div>
+                                        <p class="text-gray-400">Product:</p>
+                                        <p class="text-white">Custom Dining Set</p>
+                                        <p class="text-gray-500 text-xs">Code: CUSTOM-001</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400">Order Type:</p>
+                                        <p class="text-purple-400">Custom Order</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400">Total Amount:</p>
+                                        <p class="text-yellow-400">Quote Pending</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400">Order Date:</p>
+                                        <p class="text-white">Jan 28, 2026</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 mt-4">
+                                    <button onclick="viewOrderDetails(3)" class="px-4 py-2 bg-primary hover:bg-secondary text-white text-sm rounded transition-colors duration-300">
+                                        View Details
+                                    </button>
+                                    <button onclick="contactCustomer('+201555666777', 'AD1003')" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white text-sm rounded transition-colors duration-300">
+                                        <i class="fab fa-whatsapp mr-1"></i>Contact
+                                    </button>
+                                    <button onclick="closeOrder(3)" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-sm rounded transition-colors duration-300">
+                                        Close Order
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Products Tab -->
+                <div id="custom-products-tab" class="admin-content hidden">
+                    <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl" data-aos="fade-up">
+                        <h3 class="text-2xl font-bold text-white mb-6">Custom Wood Products Management</h3>
+                        
+                        <!-- Custom Orders Filters -->
+                        <div class="flex flex-wrap gap-4 mb-6">
+                            <select id="customOrderStatusFilter" class="px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                                <option value="">All Custom Orders</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="in_production">In Production</option>
+                                <option value="ready">Ready</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                            <select id="customOrderAvailabilityFilter" class="px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                                <option value="">All Types</option>
+                                <option value="ready">Ready Products</option>
+                                <option value="custom">Custom / Not Ready</option>
+                            </select>
+                            <input type="date" id="customOrderDateFilter" class="px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                            <button onclick="filterCustomOrders()" class="px-6 py-2 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                                <i class="fas fa-search mr-2"></i>Search
+                            </button>
+                        </div>
+                        
+                        <!-- Custom Orders List -->
+                        <div id="customOrdersList" class="space-y-4">
+                            <!-- Sample custom orders for demonstration -->
+                            <div class="p-6 bg-dark/50 rounded-lg border border-gray-700">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="text-white font-medium text-lg">Custom Order #CW20260130001</h4>
+                                        <p class="text-gray-400 text-sm">Mahmoud Ali • mahmoud@email.com • +201123456789</p>
+                                        <p class="text-gray-400 text-sm">Location: Cairo, Egypt</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-1 bg-yellow-600/20 text-yellow-400 text-sm rounded-full">Pending</span>
+                                        <select onchange="updateCustomOrderStatus(1, this.value)" class="px-3 py-1 bg-dark border border-gray-600 rounded text-white text-sm">
+                                            <option value="pending" selected>Pending</option>
+                                            <option value="confirmed">Confirmed</option>
+                                            <option value="in_production">In Production</option>
+                                            <option value="ready">Ready</option>
+                                            <option value="delivered">Delivered</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Details -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                                    <div class="bg-black/30 border border-primary/20 rounded-lg p-3">
+                                        <p class="text-gray-400 text-sm">Product Type:</p>
+                                        <p class="text-white font-medium">Dining Table</p>
+                                    </div>
+                                    <div class="bg-black/30 border border-primary/20 rounded-lg p-3">
+                                        <p class="text-gray-400 text-sm">Wood Type:</p>
+                                        <p class="text-white font-medium">Oak (+$200)</p>
+                                    </div>
+                                    <div class="bg-black/30 border border-primary/20 rounded-lg p-3">
+                                        <p class="text-gray-400 text-sm">Finish:</p>
+                                        <p class="text-white font-medium">Stained (+$50)</p>
+                                    </div>
+                                    <div class="bg-black/30 border border-primary/20 rounded-lg p-3">
+                                        <p class="text-gray-400 text-sm">Availability:</p>
+                                        <p class="text-primary font-medium">Custom / Not Ready</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Pricing and Payment -->
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Total Price:</p>
+                                        <p class="text-white font-semibold">$750.00</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Payment Option:</p>
+                                        <p class="text-white">50% Down Payment</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Deposit Required:</p>
+                                        <p class="text-primary font-bold">$375.00</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Payment Status:</p>
+                                        <span class="px-2 py-1 bg-yellow-600/20 text-yellow-400 text-xs rounded-full">Pending</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Special Requirements -->
+                                <div class="mb-4">
+                                    <p class="text-gray-400 text-sm mb-1">Special Requirements:</p>
+                                    <p class="text-gray-300 text-sm bg-black/30 border border-gray-600 rounded p-2">
+                                        Need extra large size - 200cm x 100cm. Please add protective coating for outdoor use.
+                                    </p>
+                                </div>
+                                
+                                <!-- Action Buttons -->
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="viewCustomOrderDetails(1)" class="px-4 py-2 bg-primary hover:bg-secondary text-white text-sm rounded transition-colors duration-300">
+                                        View Full Details
+                                    </button>
+                                    <button onclick="contactCustomer('+201123456789', 'CW20260130001')" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white text-sm rounded transition-colors duration-300">
+                                        <i class="fab fa-whatsapp mr-1"></i>Contact Customer
+                                    </button>
+                                    <button onclick="updatePaymentStatus(1, 'deposit_paid')" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded transition-colors duration-300">
+                                        Mark Deposit Paid
+                                    </button>
+                                    <button onclick="closeCustomOrder(1)" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-sm rounded transition-colors duration-300">
+                                        Close Order
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="p-6 bg-dark/50 rounded-lg border border-gray-700">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="text-white font-medium text-lg">Custom Order #CW20260130002</h4>
+                                        <p class="text-gray-400 text-sm">Sara Ahmed • sara@email.com • +201987654321</p>
+                                        <p class="text-gray-400 text-sm">Location: Alexandria, Egypt</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-1 bg-blue-600/20 text-blue-400 text-sm rounded-full">In Production</span>
+                                        <select onchange="updateCustomOrderStatus(2, this.value)" class="px-3 py-1 bg-dark border border-gray-600 rounded text-white text-sm">
+                                            <option value="pending">Pending</option>
+                                            <option value="confirmed">Confirmed</option>
+                                            <option value="in_production" selected>In Production</option>
+                                            <option value="ready">Ready</option>
+                                            <option value="delivered">Delivered</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Details -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                                    <div class="bg-black/30 border border-primary/20 rounded-lg p-3">
+                                        <p class="text-gray-400 text-sm">Product Type:</p>
+                                        <p class="text-white font-medium">Bookshelf</p>
+                                    </div>
+                                    <div class="bg-black/30 border border-primary/20 rounded-lg p-3">
+                                        <p class="text-gray-400 text-sm">Wood Type:</p>
+                                        <p class="text-white font-medium">Walnut (+$400)</p>
+                                    </div>
+                                    <div class="bg-black/30 border border-primary/20 rounded-lg p-3">
+                                        <p class="text-gray-400 text-sm">Finish:</p>
+                                        <p class="text-white font-medium">Natural</p>
+                                    </div>
+                                    <div class="bg-black/30 border border-primary/20 rounded-lg p-3">
+                                        <p class="text-gray-400 text-sm">Availability:</p>
+                                        <p class="text-green-400 font-medium">Ready Product</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Pricing and Payment -->
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Total Price:</p>
+                                        <p class="text-white font-semibold">$900.00</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Payment Option:</p>
+                                        <p class="text-white">20% Down Payment</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Deposit Paid:</p>
+                                        <p class="text-green-400 font-bold">$180.00</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Payment Status:</p>
+                                        <span class="px-2 py-1 bg-green-600/20 text-green-400 text-xs rounded-full">Deposit Paid</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Special Requirements -->
+                                <div class="mb-4">
+                                    <p class="text-gray-400 text-sm mb-1">Special Requirements:</p>
+                                    <p class="text-gray-300 text-sm bg-black/30 border border-gray-600 rounded p-2">
+                                        5 shelves with adjustable height. Dark walnut stain preferred.
+                                    </p>
+                                </div>
+                                
+                                <!-- Action Buttons -->
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="viewCustomOrderDetails(2)" class="px-4 py-2 bg-primary hover:bg-secondary text-white text-sm rounded transition-colors duration-300">
+                                        View Full Details
+                                    </button>
+                                    <button onclick="contactCustomer('+201987654321', 'CW20260130002')" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white text-sm rounded transition-colors duration-300">
+                                        <i class="fab fa-whatsapp mr-1"></i>Contact Customer
+                                    </button>
+                                    <button onclick="markOrderReady(2)" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white text-sm rounded transition-colors duration-300">
+                                        Mark as Ready
+                                    </button>
+                                    <button onclick="closeCustomOrder(2)" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-sm rounded transition-colors duration-300">
+                                        Close Order
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Tab -->
+                <div id="gallery-tab" class="admin-content hidden">
+                    <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl" data-aos="fade-up">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold text-white">Gallery Management</h3>
+                            <button class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                                <i class="fas fa-plus mr-2"></i>Add Gallery Item
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="bg-dark/50 rounded-lg border border-gray-700 overflow-hidden">
+                                <div class="h-48 bg-gray-700"></div>
+                                <div class="p-4">
+                                    <h4 class="text-white font-medium mb-2">Custom Mahogany Set</h4>
+                                    <p class="text-gray-400 text-sm mb-3">Handcrafted dining room set</p>
+                                    <div class="flex gap-2">
+                                        <button class="px-3 py-1 bg-primary hover:bg-secondary text-white text-sm rounded transition-colors duration-300">
+                                            Edit
+                                        </button>
+                                        <button class="px-3 py-1 bg-red-600 hover:bg-red-500 text-white text-sm rounded transition-colors duration-300">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analytics-tab" class="admin-content hidden">
+                    <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl" data-aos="fade-up">
+                        <h3 class="text-2xl font-bold text-white mb-6">Analytics & Reports</h3>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Sales Chart Placeholder -->
+                            <div class="bg-dark/50 rounded-lg border border-gray-700 p-6">
+                                <h4 class="text-white font-medium mb-4">Monthly Sales</h4>
+                                <div class="h-64 bg-gray-800 rounded flex items-center justify-center">
+                                    <p class="text-gray-400">Chart will be displayed here</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Top Products -->
+                            <div class="bg-dark/50 rounded-lg border border-gray-700 p-6">
+                                <h4 class="text-white font-medium mb-4">Top Products</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-300">Oak Dining Table</span>
+                                        <span class="text-primary font-medium">45 sales</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-300">Leather Sofa</span>
+                                        <span class="text-primary font-medium">32 sales</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-300">Office Desk</span>
+                                        <span class="text-primary font-medium">28 sales</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settings-tab" class="admin-content hidden">
+                    <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 shadow-2xl" data-aos="fade-up">
+                        <h3 class="text-2xl font-bold text-white mb-6">Settings</h3>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Business Information -->
+                            <div class="bg-dark/50 rounded-lg border border-gray-700 p-6">
+                                <h4 class="text-white font-medium mb-4">Business Information</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-gray-300 text-sm mb-2">Business Name</label>
+                                        <input type="text" value="FurniHub" class="w-full px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-300 text-sm mb-2">Contact Email</label>
+                                        <input type="email" value="info@furnihub.com" class="w-full px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-300 text-sm mb-2">Phone Number</label>
+                                        <input type="tel" value="+1234567890" class="w-full px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- System Settings -->
+                            <div class="bg-dark/50 rounded-lg border border-gray-700 p-6">
+                                <h4 class="text-white font-medium mb-4">System Settings</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-gray-300 text-sm mb-2">Default Deposit %</label>
+                                        <input type="number" value="20" class="w-full px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-300 text-sm mb-2">Custom Deposit %</label>
+                                        <input type="number" value="50" class="w-full px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-300 text-sm mb-2">Currency</label>
+                                        <select class="w-full px-4 py-2 bg-dark border border-gray-600 rounded-lg text-white">
+                                            <option>USD</option>
+                                            <option>EUR</option>
+                                            <option>EGP</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <button class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                                <i class="fas fa-save mr-2"></i>Save Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Premium furniture marketplace connecting customers with trusted manufacturers
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-primary"></i>
+                            <span>Order Confirmation</span>: +1234567890
+                        </p>
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-headset mr-2 text-primary"></i>
+                            <span>Complaints & Support</span>: +1234567891
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-2">&copy; 2026 FurniHub. <span>All rights reserved</span>.</p>
+                    <a href="admin-login.html" class="text-xs text-gray-500 hover:text-primary transition-colors duration-300">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark border border-primary/30 rounded-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white">Add New Product</h3>
+                <button onclick="closeAddProductModal()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="addProductForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Product Name *</label>
+                        <input type="text" id="productName" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Product Code *</label>
+                        <input type="text" id="productCode" required placeholder="e.g., FH-DIN-001" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                        <p class="text-xs text-gray-500 mt-1">Unique code for easy order management</p>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Category *</label>
+                        <select id="productCategory" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary">
+                            <option value="">Select Category</option>
+                            <option value="1">Antiques</option>
+                            <option value="2">Dining Rooms</option>
+                            <option value="3">Bedrooms</option>
+                            <option value="4">Living Rooms</option>
+                            <option value="5">Chairs & Accessories</option>
+                            <option value="6">Café & Commercial</option>
+                            <option value="7">Ready Wood Products</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Price ($) *</label>
+                        <input type="number" id="productPrice" step="0.01" min="0" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Deposit % *</label>
+                        <input type="number" id="productDeposit" min="1" max="100" value="20" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Material</label>
+                        <select id="productMaterial" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary">
+                            <option value="">Select Material</option>
+                            <option value="oak">Oak</option>
+                            <option value="mahogany">Mahogany</option>
+                            <option value="walnut">Walnut</option>
+                            <option value="pine">Pine</option>
+                            <option value="teak">Teak</option>
+                            <option value="leather">Leather</option>
+                            <option value="metal">Metal</option>
+                            <option value="fabric">Fabric</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Product Type</label>
+                        <select id="productType" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary">
+                            <option value="">Select Type</option>
+                            <option value="antique">Antique</option>
+                            <option value="table">Table</option>
+                            <option value="sofa">Sofa</option>
+                            <option value="chair">Chair</option>
+                            <option value="desk">Desk</option>
+                            <option value="bed">Bed</option>
+                            <option value="wardrobe">Wardrobe</option>
+                            <option value="bookshelf">Bookshelf</option>
+                            <option value="cafe">Café Furniture</option>
+                            <option value="cabinet">Cabinet</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Dimensions</label>
+                        <input type="text" id="productDimensions" placeholder="L x W x H" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 text-sm font-medium mb-2">Description</label>
+                    <textarea id="productDescription" rows="4" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary resize-none"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 text-sm font-medium mb-2">Product Images (Up to 4 images)</label>
+                    <div class="space-y-3">
+                        <div class="relative">
+                            <input type="file" id="productImage1" accept="image/*" class="hidden">
+                            <button type="button" onclick="document.getElementById('productImage1').click()" class="file-upload-button w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white hover:bg-gray-700 transition-colors duration-300 flex items-center justify-center">
+                                <i class="fas fa-upload mr-2"></i>
+                                <span id="imageFileName1">Choose Primary Image</span>
+                            </button>
+                        </div>
+                        <div id="imagePreview1" class="hidden">
+                            <img id="previewImg1" src="" alt="Preview" class="w-32 h-32 object-cover rounded-lg border border-gray-600">
+                            <button type="button" onclick="removeProductImage(1)" class="mt-2 text-red-400 hover:text-red-300 text-sm">
+                                <i class="fas fa-times mr-1"></i>Remove Image
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <input type="file" id="productImage2" accept="image/*" class="hidden">
+                                <button type="button" onclick="document.getElementById('productImage2').click()" class="file-upload-button w-full px-3 py-2 bg-black/50 border border-gray-600 rounded-lg text-white hover:bg-gray-700 transition-colors duration-300 flex items-center justify-center text-sm">
+                                    <i class="fas fa-plus mr-1"></i>
+                                    <span id="imageFileName2">Image 2</span>
+                                </button>
+                                <div id="imagePreview2" class="hidden mt-2">
+                                    <img id="previewImg2" src="" alt="Preview" class="w-full h-20 object-cover rounded border border-gray-600">
+                                    <button type="button" onclick="removeProductImage(2)" class="mt-1 text-red-400 hover:text-red-300 text-xs">
+                                        <i class="fas fa-times mr-1"></i>Remove
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <input type="file" id="productImage3" accept="image/*" class="hidden">
+                                <button type="button" onclick="document.getElementById('productImage3').click()" class="file-upload-button w-full px-3 py-2 bg-black/50 border border-gray-600 rounded-lg text-white hover:bg-gray-700 transition-colors duration-300 flex items-center justify-center text-sm">
+                                    <i class="fas fa-plus mr-1"></i>
+                                    <span id="imageFileName3">Image 3</span>
+                                </button>
+                                <div id="imagePreview3" class="hidden mt-2">
+                                    <img id="previewImg3" src="" alt="Preview" class="w-full h-20 object-cover rounded border border-gray-600">
+                                    <button type="button" onclick="removeProductImage(3)" class="mt-1 text-red-400 hover:text-red-300 text-xs">
+                                        <i class="fas fa-times mr-1"></i>Remove
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <input type="file" id="productImage4" accept="image/*" class="hidden">
+                                <button type="button" onclick="document.getElementById('productImage4').click()" class="file-upload-button w-full px-3 py-2 bg-black/50 border border-gray-600 rounded-lg text-white hover:bg-gray-700 transition-colors duration-300 flex items-center justify-center text-sm">
+                                    <i class="fas fa-plus mr-1"></i>
+                                    <span id="imageFileName4">Image 4</span>
+                                </button>
+                                <div id="imagePreview4" class="hidden mt-2">
+                                    <img id="previewImg4" src="" alt="Preview" class="w-full h-20 object-cover rounded border border-gray-600">
+                                    <button type="button" onclick="removeProductImage(4)" class="mt-1 text-red-400 hover:text-red-300 text-xs">
+                                        <i class="fas fa-times mr-1"></i>Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="productFeatured" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                        <span class="text-gray-300">Featured Product</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" id="productSpecial" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                        <span class="text-gray-300">Special Product</span>
+                    </label>
+                </div>
+                
+                <div class="flex justify-end space-x-4">
+                    <button type="button" onclick="closeAddProductModal()" class="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors duration-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                        Add Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Hot Offer Modal -->
+    <div id="addOfferModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark border border-primary/30 rounded-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white">Add New Hot Offer</h3>
+                <button onclick="closeAddOfferModal()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="addOfferForm" class="space-y-6">
+                <div>
+                    <label class="block text-gray-300 text-sm font-medium mb-2">Offer Title *</label>
+                    <input type="text" id="offerTitle" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-300 text-sm font-medium mb-2">Description</label>
+                    <textarea id="offerDescription" rows="3" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary resize-none"></textarea>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Original Price ($) *</label>
+                        <input type="number" id="offerOriginalPrice" step="0.01" min="0" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Discount % *</label>
+                        <input type="number" id="offerDiscount" min="1" max="90" required class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Discounted Price ($)</label>
+                        <input type="number" id="offerDiscountedPrice" step="0.01" min="0" readonly class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-gray-400">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">End Date</label>
+                        <input type="datetime-local" id="offerEndDate" class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">Offer Image</label>
+                        <div class="relative">
+                            <input type="file" id="offerImage" accept="image/*" class="hidden">
+                            <button type="button" onclick="document.getElementById('offerImage').click()" class="file-upload-button w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-lg text-white hover:bg-gray-700 transition-colors duration-300 flex items-center justify-center">
+                                <i class="fas fa-upload mr-2"></i>
+                                <span id="offerImageFileName">Choose Image File</span>
+                            </button>
+                        </div>
+                        <div id="offerImagePreview" class="mt-3 hidden">
+                            <img id="offerPreviewImg" src="" alt="Preview" class="w-32 h-32 object-cover rounded-lg border border-gray-600">
+                            <button type="button" onclick="removeOfferImage()" class="mt-2 text-red-400 hover:text-red-300 text-sm">
+                                <i class="fas fa-times mr-1"></i>Remove Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end space-x-4">
+                    <button type="button" onclick="closeAddOfferModal()" class="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors duration-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                        Add Offer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Confirmation Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark border border-primary/30 rounded-2xl p-8 max-w-md w-full">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-mobile-alt text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-4">Payment Information</h3>
+                <p class="text-gray-300 mb-6">Complete your payment using Vodafone Cash</p>
+                
+                <div class="bg-black/50 border border-primary/30 rounded-lg p-4 mb-6">
+                    <p class="text-gray-400 text-sm mb-2">Send payment to:</p>
+                    <p class="text-2xl font-bold text-primary">01068228935</p>
+                    <p class="text-gray-400 text-sm mt-2">Vodafone Cash</p>
+                </div>
+                
+                <div class="text-left mb-6">
+                    <p class="text-gray-400 text-sm mb-1">Order Total:</p>
+                    <p class="text-white font-semibold" id="paymentTotal">$0.00</p>
+                    <p class="text-gray-400 text-sm mb-1 mt-3">Deposit Required:</p>
+                    <p class="text-primary font-bold text-lg" id="paymentDeposit">$0.00</p>
+                </div>
+                
+                <p class="text-gray-400 text-sm mb-6">After payment, we will contact you within 8 hours to confirm your order and provide delivery details.</p>
+                
+                <button onclick="closePaymentModal()" class="w-full px-6 py-3 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                    I've Made the Payment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Check admin authentication
+        if (!isAdminLoggedIn()) {
+            window.location.href = 'admin-login.html';
+        }
+
+        // Admin tab switching functionality
+        function switchAdminTab(tabName) {
+            // Hide all content
+            document.querySelectorAll('.admin-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active', 'bg-primary', 'text-white');
+                tab.classList.add('bg-black/30', 'text-gray-300');
+            });
+            
+            // Show selected content
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Add active class to selected tab
+            event.target.classList.add('active', 'bg-primary', 'text-white');
+            event.target.classList.remove('bg-black/30', 'text-gray-300');
+            
+            // Load content based on tab
+            if (tabName === 'hot-offers') {
+                loadHotOffers();
+            } else if (tabName === 'products') {
+                loadProducts();
+            }
+        }
+
+        // Hot Offers Management
+        function showAddOfferModal() {
+            document.getElementById('addOfferModal').classList.remove('hidden');
+        }
+
+        function closeAddOfferModal() {
+            document.getElementById('addOfferModal').classList.add('hidden');
+            document.getElementById('addOfferForm').reset();
+            // Reset image preview
+            document.getElementById('offerImagePreview').classList.add('hidden');
+            document.getElementById('offerImageFileName').textContent = 'Choose Image File';
+        }
+
+        function showAddProductModal() {
+            document.getElementById('addProductModal').classList.remove('hidden');
+        }
+
+        function closeAddProductModal() {
+            document.getElementById('addProductModal').classList.add('hidden');
+            document.getElementById('addProductForm').reset();
+            // Reset image previews
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`imagePreview${i}`).classList.add('hidden');
+                document.getElementById(`imageFileName${i}`).textContent = i === 1 ? 'Choose Primary Image' : `Image ${i}`;
+            }
+        }
+
+        function showPaymentModal(total, deposit) {
+            document.getElementById('paymentTotal').textContent = '$' + total.toFixed(2);
+            document.getElementById('paymentDeposit').textContent = '$' + deposit.toFixed(2);
+            document.getElementById('paymentModal').classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        }
+
+        // Calculate discounted price automatically
+        document.getElementById('offerOriginalPrice')?.addEventListener('input', calculateDiscountedPrice);
+        document.getElementById('offerDiscount')?.addEventListener('input', calculateDiscountedPrice);
+
+        function calculateDiscountedPrice() {
+            const originalPrice = parseFloat(document.getElementById('offerOriginalPrice').value) || 0;
+            const discount = parseFloat(document.getElementById('offerDiscount').value) || 0;
+            const discountedPrice = originalPrice * (1 - discount / 100);
+            document.getElementById('offerDiscountedPrice').value = discountedPrice.toFixed(2);
+        }
+
+        // Load hot offers for admin
+        async function loadHotOffers() {
+            try {
+                const response = await fetch('/api/hot-offers');
+                const offers = await response.json();
+                
+                const container = document.getElementById('hotOffersList');
+                if (offers.length === 0) {
+                    container.innerHTML = '<p class="text-gray-400 text-center py-8">No hot offers found. Create your first offer!</p>';
+                    return;
+                }
+                
+                container.innerHTML = offers.map(offer => `
+                    <div class="p-4 bg-dark/50 rounded-lg border border-gray-700">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="text-white font-medium">${offer.title}</h4>
+                                <p class="text-gray-400 text-sm">${offer.description || ''}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 bg-primary/20 text-primary text-sm rounded-full">${offer.discount_percentage}% OFF</span>
+                                <button onclick="deleteOffer(${offer.id})" class="text-red-400 hover:text-red-300">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                            <div>
+                                <p class="text-gray-400">Original Price:</p>
+                                <p class="text-white">$${offer.original_price}</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-400">Discounted Price:</p>
+                                <p class="text-primary font-semibold">$${offer.discounted_price}</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-400">End Date:</p>
+                                <p class="text-white">${offer.end_date ? new Date(offer.end_date).toLocaleDateString() : 'No end date'}</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-400">Status:</p>
+                                <p class="text-${offer.is_active ? 'green' : 'red'}-400">${offer.is_active ? 'Active' : 'Inactive'}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading hot offers:', error);
+            }
+        }
+
+        // Add hot offer form submission
+        document.getElementById('addOfferForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                title: document.getElementById('offerTitle').value,
+                description: document.getElementById('offerDescription').value,
+                original_price: parseFloat(document.getElementById('offerOriginalPrice').value),
+                discount_percentage: parseInt(document.getElementById('offerDiscount').value),
+                discounted_price: parseFloat(document.getElementById('offerDiscountedPrice').value),
+                image_url: document.getElementById('offerImage').value,
+                end_date: document.getElementById('offerEndDate').value || null
+            };
+            
+            try {
+                const response = await fetch('/api/hot-offers', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    closeAddOfferModal();
+                    loadHotOffers();
+                    showNotification('Hot offer added successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showNotification(error.error || 'Failed to add offer', 'error');
+                }
+            } catch (error) {
+                console.error('Error adding offer:', error);
+                showNotification('Failed to add offer', 'error');
+            }
+        });
+
+        // Add product form submission
+        document.getElementById('addProductForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('productName').value,
+                category_id: parseInt(document.getElementById('productCategory').value),
+                price: parseFloat(document.getElementById('productPrice').value),
+                deposit_percentage: parseInt(document.getElementById('productDeposit').value),
+                material: document.getElementById('productMaterial').value,
+                dimensions: document.getElementById('productDimensions').value,
+                description: document.getElementById('productDescription').value,
+                image_url: document.getElementById('productImage').value,
+                is_featured: document.getElementById('productFeatured').checked,
+                is_special: document.getElementById('productSpecial').checked
+            };
+            
+            try {
+                const response = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    closeAddProductModal();
+                    loadProducts();
+                    showNotification('Product added successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showNotification(error.error || 'Failed to add product', 'error');
+                }
+            } catch (error) {
+                console.error('Error adding product:', error);
+                showNotification('Failed to add product', 'error');
+            }
+        });
+
+        // Delete offer function
+        async function deleteOffer(offerId) {
+            if (!confirm('Are you sure you want to delete this offer?')) return;
+            
+            try {
+                const response = await fetch(`/api/hot-offers/${offerId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    }
+                });
+                
+                if (response.ok) {
+                    loadHotOffers();
+                    showNotification('Offer deleted successfully!', 'success');
+                } else {
+                    showNotification('Failed to delete offer', 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting offer:', error);
+                showNotification('Failed to delete offer', 'error');
+            }
+        }
+
+        // Update the existing Add New Product button
+        document.querySelector('#products-tab button')?.addEventListener('click', showAddProductModal);
+
+        // Add form submission handlers
+        document.getElementById('addProductForm')?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const productData = {
+                name: document.getElementById('productName').value,
+                product_code: document.getElementById('productCode').value,
+                category_id: document.getElementById('productCategory').value,
+                price: document.getElementById('productPrice').value,
+                deposit_percentage: document.getElementById('productDeposit').value,
+                material: document.getElementById('productMaterial').value,
+                product_type: document.getElementById('productType').value,
+                dimensions: document.getElementById('productDimensions').value,
+                description: document.getElementById('productDescription').value,
+                is_featured: document.getElementById('productFeatured').checked,
+                is_special: document.getElementById('productSpecial').checked
+            };
+            
+            try {
+                // Validate product code format
+                const productCode = productData.product_code;
+                if (!/^[A-Z]{2}-[A-Z]{3}-\d{3}$/.test(productCode)) {
+                    showNotification('Product code must follow format: XX-XXX-000 (e.g., FH-DIN-001)', 'error');
+                    return;
+                }
+                
+                const response = await fetch(`${API_BASE_URL}/api/products`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    },
+                    body: JSON.stringify(productData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(`Product created successfully! Code: ${result.product_code}`, 'success');
+                    closeAddProductModal();
+                    loadAdminProducts();
+                } else {
+                    showNotification(result.error || 'Failed to create product', 'error');
+                }
+            } catch (error) {
+                console.error('Error creating product:', error);
+                showNotification('Failed to create product', 'error');
+            }
+        });
+        
+        document.getElementById('addOfferForm')?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const offerData = {
+                title: document.getElementById('offerTitle').value,
+                description: document.getElementById('offerDescription').value,
+                original_price: document.getElementById('offerOriginalPrice').value,
+                discount_percentage: document.getElementById('offerDiscount').value,
+                discounted_price: document.getElementById('offerDiscountedPrice').value,
+                end_date: document.getElementById('offerEndDate').value || null
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/hot-offers`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    },
+                    body: JSON.stringify(offerData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification('Hot offer created successfully!', 'success');
+                    closeAddOfferModal();
+                    loadAdminHotOffers();
+                } else {
+                    showNotification(result.error || 'Failed to create offer', 'error');
+                }
+            } catch (error) {
+                console.error('Error creating offer:', error);
+                showNotification('Failed to create offer', 'error');
+            }
+        });
+        
+        // Auto-calculate discounted price
+        document.getElementById('offerOriginalPrice')?.addEventListener('input', calculateDiscountedPrice);
+        document.getElementById('offerDiscount')?.addEventListener('input', calculateDiscountedPrice);
+        
+        // Product code validation and formatting
+        document.getElementById('productCode')?.addEventListener('input', function() {
+            let value = this.value.toUpperCase();
+            
+            // Remove any characters that aren't letters, numbers, or hyphens
+            value = value.replace(/[^A-Z0-9-]/g, '');
+            
+            // Auto-format as XX-XXX-000
+            if (value.length > 2 && value.charAt(2) !== '-') {
+                value = value.substring(0, 2) + '-' + value.substring(2);
+            }
+            if (value.length > 6 && value.charAt(6) !== '-') {
+                value = value.substring(0, 6) + '-' + value.substring(6);
+            }
+            
+            // Limit to correct length
+            if (value.length > 10) {
+                value = value.substring(0, 10);
+            }
+            
+            this.value = value;
+            
+            // Show format hint
+            const isValid = /^[A-Z]{2}-[A-Z]{3}-\d{3}$/.test(value);
+            const hint = this.nextElementSibling;
+            if (hint && hint.tagName === 'P') {
+                if (value.length > 0 && !isValid) {
+                    hint.textContent = 'Format: XX-XXX-000 (e.g., FH-DIN-001)';
+                    hint.className = 'text-xs text-red-400 mt-1';
+                } else if (isValid) {
+                    hint.textContent = 'Valid product code format ✓';
+                    hint.className = 'text-xs text-green-400 mt-1';
+                } else {
+                    hint.textContent = 'Unique code for easy order management';
+                    hint.className = 'text-xs text-gray-500 mt-1';
+                }
+            }
+        });
+        
+        // Generate suggested product code based on category and name
+        document.getElementById('productCategory')?.addEventListener('change', generateProductCodeSuggestion);
+        document.getElementById('productName')?.addEventListener('input', generateProductCodeSuggestion);
+        
+        function generateProductCodeSuggestion() {
+            const categorySelect = document.getElementById('productCategory');
+            const nameInput = document.getElementById('productName');
+            const codeInput = document.getElementById('productCode');
+            
+            if (!categorySelect || !nameInput || !codeInput || codeInput.value) return;
+            
+            const categoryMap = {
+                '1': 'ANT', // Antiques
+                '2': 'DIN', // Dining Rooms
+                '3': 'BED', // Bedrooms
+                '4': 'LIV', // Living Rooms
+                '5': 'CHA', // Chairs & Accessories
+                '6': 'COM', // Café & Commercial
+                '7': 'WOD'  // Ready Wood Products
+            };
+            
+            const categoryCode = categoryMap[categorySelect.value];
+            const name = nameInput.value.trim();
+            
+            if (categoryCode && name) {
+                // Generate a random 3-digit number
+                const randomNum = Math.floor(Math.random() * 900) + 100;
+                const suggestion = `FH-${categoryCode}-${randomNum}`;
+                codeInput.value = suggestion;
+                
+                // Trigger validation
+                codeInput.dispatchEvent(new Event('input'));
+            }
+        }
+        document.getElementById('addOfferForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Adding Offer...';
+            submitButton.disabled = true;
+            
+            let imageUrl = '';
+            const imageFile = document.getElementById('offerImage').files[0];
+            
+            // Upload image if selected
+            if (imageFile) {
+                try {
+                    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Uploading Image...';
+                    imageUrl = await uploadImage(imageFile);
+                } catch (error) {
+                    showNotification('Failed to upload image', 'error');
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                    return;
+                }
+            }
+            
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating Offer...';
+            
+            const formData = {
+                title: document.getElementById('offerTitle').value,
+                description: document.getElementById('offerDescription').value,
+                original_price: parseFloat(document.getElementById('offerOriginalPrice').value),
+                discount_percentage: parseInt(document.getElementById('offerDiscount').value),
+                discounted_price: parseFloat(document.getElementById('offerDiscountedPrice').value),
+                image_url: imageUrl,
+                end_date: document.getElementById('offerEndDate').value || null
+            };
+            
+            try {
+                const response = await fetch('/api/hot-offers', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    closeAddOfferModal();
+                    loadAdminHotOffers();
+                    showNotification('Hot offer added successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showNotification(error.error || 'Failed to add offer', 'error');
+                }
+            } catch (error) {
+                console.error('Error adding offer:', error);
+                showNotification('Failed to add offer', 'error');
+            } finally {
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            }
+        });
+
+        document.getElementById('addProductForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Adding Product...';
+            submitButton.disabled = true;
+            
+            const imageUrls = [];
+            
+            // Upload all selected images
+            for (let i = 1; i <= 4; i++) {
+                const imageFile = document.getElementById(`productImage${i}`).files[0];
+                if (imageFile) {
+                    try {
+                        submitButton.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i>Uploading Image ${i}...`;
+                        const imageUrl = await uploadImage(imageFile);
+                        imageUrls.push({
+                            url: imageUrl,
+                            is_primary: i === 1,
+                            sort_order: i
+                        });
+                    } catch (error) {
+                        showNotification(`Failed to upload image ${i}`, 'error');
+                        submitButton.innerHTML = originalText;
+                        submitButton.disabled = false;
+                        return;
+                    }
+                }
+            }
+            
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating Product...';
+            
+            const formData = {
+                name: document.getElementById('productName').value,
+                category_id: parseInt(document.getElementById('productCategory').value),
+                price: parseFloat(document.getElementById('productPrice').value),
+                deposit_percentage: parseInt(document.getElementById('productDeposit').value),
+                material: document.getElementById('productMaterial').value,
+                dimensions: document.getElementById('productDimensions').value,
+                description: document.getElementById('productDescription').value,
+                images: imageUrls,
+                is_featured: document.getElementById('productFeatured').checked,
+                is_special: document.getElementById('productSpecial').checked
+            };
+            
+            try {
+                const response = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    closeAddProductModal();
+                    loadAdminProducts();
+                    showNotification('Product added successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showNotification(error.error || 'Failed to add product', 'error');
+                }
+            } catch (error) {
+                console.error('Error adding product:', error);
+                showNotification('Failed to add product', 'error');
+            } finally {
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            }
+        });
+
+        // Calculate discounted price automatically
+        document.getElementById('offerOriginalPrice')?.addEventListener('input', calculateDiscountedPrice);
+        document.getElementById('offerDiscount')?.addEventListener('input', calculateDiscountedPrice);
+
+        // Image upload handlers
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById(`productImage${i}`)?.addEventListener('change', function(e) {
+                handleImagePreview(e, `imagePreview${i}`, `previewImg${i}`, `imageFileName${i}`);
+            });
+        }
+
+        document.getElementById('offerImage')?.addEventListener('change', function(e) {
+            handleImagePreview(e, 'offerImagePreview', 'offerPreviewImg', 'offerImageFileName');
+        });
+
+        // Remove product image functions
+        window.removeProductImage = function(imageNumber) {
+            document.getElementById(`productImage${imageNumber}`).value = '';
+            document.getElementById(`imagePreview${imageNumber}`).classList.add('hidden');
+            document.getElementById(`imageFileName${imageNumber}`).textContent = imageNumber === 1 ? 'Choose Primary Image' : `Image ${imageNumber}`;
+        };
+
+        // Image preview function
+        function handleImagePreview(event, previewContainerId, previewImgId, fileNameId) {
+            const file = event.target.files[0];
+            const previewContainer = document.getElementById(previewContainerId);
+            const previewImg = document.getElementById(previewImgId);
+            const fileName = document.getElementById(fileNameId);
+            
+            if (file) {
+                // Validate file type
+                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                if (!validTypes.includes(file.type)) {
+                    showNotification('Please select a valid image file (JPEG, PNG, GIF, or WebP)', 'error');
+                    event.target.value = '';
+                    return;
+                }
+                
+                // Validate file size (5MB max)
+                const maxSize = 5 * 1024 * 1024; // 5MB
+                if (file.size > maxSize) {
+                    showNotification('Image file size must be less than 5MB', 'error');
+                    event.target.value = '';
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    previewContainer.classList.remove('hidden');
+                    fileName.textContent = file.name;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Remove image functions
+        window.removeImage = function() {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`productImage${i}`).value = '';
+                document.getElementById(`imagePreview${i}`).classList.add('hidden');
+                document.getElementById(`imageFileName${i}`).textContent = i === 1 ? 'Choose Primary Image' : `Image ${i}`;
+            }
+        };
+
+        window.removeOfferImage = function() {
+            document.getElementById('offerImage').value = '';
+            document.getElementById('offerImagePreview').classList.add('hidden');
+            document.getElementById('offerImageFileName').textContent = 'Choose Image File';
+        };
+
+        // Upload image function
+        async function uploadImage(file) {
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                    },
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    return result.url;
+                } else {
+                    throw new Error('Upload failed');
+                }
+            } catch (error) {
+                console.error('Error uploading image:', error);
+                throw error;
+            }
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Custom Orders Management Functions
+        function filterCustomOrders() {
+            const statusFilter = document.getElementById('customOrderStatusFilter')?.value;
+            const availabilityFilter = document.getElementById('customOrderAvailabilityFilter')?.value;
+            const dateFilter = document.getElementById('customOrderDateFilter')?.value;
+            
+            showNotification(`Filtering custom orders by status: ${statusFilter || 'All'}, type: ${availabilityFilter || 'All'}, date: ${dateFilter || 'All'}`, 'info');
+            
+            // In a real implementation, this would filter the custom orders list
+            console.log(`Filtering custom orders: status=${statusFilter}, availability=${availabilityFilter}, date=${dateFilter}`);
+        }
+
+        function updateCustomOrderStatus(orderId, newStatus) {
+            showNotification(`Custom order status updated to ${newStatus}`, 'success');
+            
+            // In a real implementation, this would make an API call to update the database
+            console.log(`Updating custom order ${orderId} to status: ${newStatus}`);
+        }
+
+        function viewCustomOrderDetails(orderId) {
+            showNotification('Opening custom order details...', 'info');
+            
+            // In a real implementation, this would show a detailed modal with all order information
+            console.log(`Viewing details for custom order ${orderId}`);
+        }
+
+        function updatePaymentStatus(orderId, paymentStatus) {
+            showNotification(`Payment status updated to ${paymentStatus.replace('_', ' ')}`, 'success');
+            
+            // In a real implementation, this would update the payment status in the database
+            console.log(`Updating payment status for custom order ${orderId} to: ${paymentStatus}`);
+        }
+
+        function markOrderReady(orderId) {
+            if (!confirm('Mark this custom order as ready for delivery?')) return;
+            
+            showNotification('Order marked as ready. Customer will be notified.', 'success');
+            
+            // In a real implementation, this would update the order status and send notification
+            console.log(`Marking custom order ${orderId} as ready`);
+        }
+
+        function closeCustomOrder(orderId) {
+            if (!confirm('Are you sure you want to close this custom order? This action cannot be undone.')) return;
+            
+            showNotification('Custom order closed successfully. Customer will be notified.', 'success');
+            
+            // In a real implementation, this would update the database and send notification
+            console.log(`Closing custom order ${orderId}`);
+        }
+
+        // Make custom order functions globally accessible
+        window.filterCustomOrders = filterCustomOrders;
+        window.updateCustomOrderStatus = updateCustomOrderStatus;
+        window.viewCustomOrderDetails = viewCustomOrderDetails;
+        window.updatePaymentStatus = updatePaymentStatus;
+        window.markOrderReady = markOrderReady;
+        window.closeCustomOrder = closeCustomOrder;
+    </script>
+</body>
+</html>

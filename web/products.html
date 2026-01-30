@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - FurniHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        dark: '#1a1a1a',
+                        'dark-light': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Price Range Slider Styling */
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #374151;
+            outline: none;
+            border-radius: 4px;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #dc2626;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #1a1a1a;
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #dc2626;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #1a1a1a;
+        }
+        
+        .slider::-webkit-slider-thumb:hover {
+            background: #991b1b;
+        }
+        
+        .slider::-moz-range-thumb:hover {
+            background: #991b1b;
+        }
+        
+        /* Filter checkbox styling */
+        input[type="checkbox"]:checked {
+            background-color: #dc2626;
+            border-color: #dc2626;
+        }
+        
+        input[type="checkbox"]:focus {
+            ring-color: #dc2626;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-dark via-dark-light to-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-primary font-medium">Products</a>
+                        <a href="custom.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Custom</a>
+                        <a href="gallery.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Gallery</a>
+                        <a href="about.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">About</a>
+                        <a href="contact.html" class="text-white hover:text-primary transition-colors duration-300 font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-black/95 backdrop-blur-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-primary">Products</a>
+                <a href="custom.html" class="block px-3 py-2 text-white hover:text-primary transition-colors">Custom</a>
+                <a href="#contact" class="block px-3 py-2 text-white hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20 min-h-screen">
+        <!-- Header Section -->
+        <section class="py-16 bg-gradient-to-r from-primary/10 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent" data-aos="fade-up">
+                    Our Premium Collection
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
+                    Discover handcrafted furniture pieces from trusted manufacturers
+                </p>
+                
+                <!-- Category Filter -->
+                <div class="max-w-md mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative">
+                        <select id="categoryFilter" class="w-full px-6 py-4 bg-black/50 border border-primary/30 rounded-full text-white focus:outline-none focus:border-primary transition-colors duration-300 appearance-none cursor-pointer">
+                            <option value="">All Categories</option>
+                            <option value="antiques">Antiques</option>
+                            <option value="dining">Dining Rooms</option>
+                            <option value="bedrooms">Bedrooms</option>
+                            <option value="living">Living Rooms</option>
+                            <option value="chairs">Chairs & Accessories</option>
+                            <option value="commercial">Café & Commercial</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-6 pointer-events-none">
+                            <i class="fas fa-chevron-down text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hot Offers Section -->
+        <section class="py-16 bg-gradient-to-r from-primary/10 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        🔥 Hot Offers
+                    </h2>
+                    <p class="text-lg text-gray-400">
+                        Limited time deals - Grab them before they're gone!
+                    </p>
+                </div>
+                
+                <div id="hotOffersContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Hot offers will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Advanced Filters -->
+                <div class="bg-black/40 backdrop-blur-lg border border-primary/20 rounded-2xl p-6 mb-8" data-aos="fade-up">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-white">Advanced Filters</h3>
+                        <button id="toggleFilters" class="md:hidden px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary/30 transition-colors duration-300">
+                            <i class="fas fa-filter mr-2"></i>Filters
+                        </button>
+                    </div>
+                    
+                    <div id="filtersContent" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Category Filter -->
+                        <div>
+                            <h4 class="text-white font-semibold mb-3">Categories</h4>
+                            <div class="space-y-2 max-h-48 overflow-y-auto">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="category" value="" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary" checked>
+                                    <span class="text-gray-300">All Categories</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="category" value="1" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Antiques</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="category" value="2" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Dining Rooms</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="category" value="3" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Bedrooms</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="category" value="4" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Living Rooms</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="category" value="5" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Chairs & Accessories</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="category" value="6" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Café & Commercial</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="category" value="7" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Ready Wood Products</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Wood Type Filter -->
+                        <div>
+                            <h4 class="text-white font-semibold mb-3">Wood Types</h4>
+                            <div class="space-y-2 max-h-48 overflow-y-auto">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="woodType" value="" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary" checked>
+                                    <span class="text-gray-300">All Wood Types</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="woodType" value="oak" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Oak</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="woodType" value="mahogany" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Mahogany</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="woodType" value="walnut" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Walnut</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="woodType" value="pine" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Pine</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="woodType" value="teak" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Teak</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="woodType" value="leather" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Leather</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Product Type Filter -->
+                        <div>
+                            <h4 class="text-white font-semibold mb-3">Product Types</h4>
+                            <div class="space-y-2 max-h-48 overflow-y-auto">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary" checked>
+                                    <span class="text-gray-300">All Types</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="antique" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Antiques</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="table" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Tables</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="sofa" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Sofas</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="chair" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Chairs</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="desk" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Desks</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="bed" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Beds</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="wardrobe" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Wardrobes</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="bookshelf" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Bookshelves</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="cafe" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Café Furniture</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" name="productType" value="cabinet" class="mr-2 w-4 h-4 text-primary bg-black border-gray-600 rounded focus:ring-primary">
+                                    <span class="text-gray-300">Cabinets</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range Filter -->
+                        <div>
+                            <h4 class="text-white font-semibold mb-3">Price Range</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-300 text-sm mb-2">Min Price: $<span id="minPriceValue">0</span></label>
+                                    <input type="range" id="minPriceSlider" min="0" max="5000" value="0" step="50" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer slider">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-300 text-sm mb-2">Max Price: $<span id="maxPriceValue">5000</span></label>
+                                    <input type="range" id="maxPriceSlider" min="0" max="5000" value="5000" step="50" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer slider">
+                                </div>
+                                <div class="flex items-center justify-between text-sm text-gray-400">
+                                    <span>$0</span>
+                                    <span>$5000+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Actions -->
+                    <div class="flex flex-wrap gap-4 mt-6 pt-6 border-t border-gray-700">
+                        <button onclick="applyFilters()" class="px-6 py-2 bg-primary hover:bg-secondary text-white rounded-lg transition-colors duration-300">
+                            <i class="fas fa-search mr-2"></i>Apply Filters
+                        </button>
+                        <button onclick="clearFilters()" class="px-6 py-2 bg-gray-600 hover:bg-gray-500 text-white rounded-lg transition-colors duration-300">
+                            <i class="fas fa-times mr-2"></i>Clear All
+                        </button>
+                        <div class="flex items-center ml-auto">
+                            <span class="text-gray-400 mr-2">Results:</span>
+                            <span id="resultsCount" class="text-primary font-semibold">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter and Sort Options -->
+                <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4" data-aos="fade-up">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-gray-400">Sort by:</span>
+                        <select id="sortFilter" class="px-4 py-2 bg-black/50 border border-primary/30 rounded-lg text-white focus:outline-none focus:border-primary transition-colors duration-300">
+                            <option value="name">Name</option>
+                            <option value="price_low">Price: Low to High</option>
+                            <option value="price_high">Price: High to Low</option>
+                            <option value="category">Category</option>
+                            <option value="deposit">Deposit %</option>
+                            <option value="newest">Newest First</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-gray-400">View:</span>
+                        <button id="gridView" class="p-2 bg-primary/20 text-primary rounded-lg hover:bg-primary/30 transition-colors duration-300">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button id="listView" class="p-2 bg-black/50 text-gray-400 rounded-lg hover:bg-primary/20 hover:text-primary transition-colors duration-300">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Products will be loaded here by JavaScript -->
+                </div>
+
+                <!-- No Products Message -->
+                <div id="noProducts" class="hidden text-center py-16">
+                    <div class="max-w-md mx-auto">
+                        <div class="w-24 h-24 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-search text-3xl text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">No Products Found</h3>
+                        <p class="text-gray-400 mb-8">
+                            We couldn't find any products matching your criteria. Try a different category or contact us for custom orders.
+                        </p>
+                        <a href="custom.html" class="inline-flex items-center px-6 py-3 bg-primary hover:bg-secondary text-white font-semibold rounded-full transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-paint-brush mr-2"></i>
+                            Request Custom Furniture
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Collections -->
+        <section class="py-20 bg-gradient-to-r from-primary/5 to-secondary/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                        Featured Collections
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Curated selections for different styles and needs
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="group bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 hover:scale-105" data-aos="fade-up" data-aos-delay="100">
+                        <div class="h-48 bg-gradient-to-br from-amber-900/50 to-amber-700/30 flex items-center justify-center">
+                            <i class="fas fa-chess-rook text-6xl text-amber-400"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-3">Vintage Collection</h3>
+                            <p class="text-gray-400 mb-4">Timeless pieces with classic appeal, perfect for traditional and eclectic interiors.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-semibold">15+ Items</span>
+                                <button onclick="filterByCollection('antiques')" class="px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary hover:text-white transition-colors duration-300">
+                                    View Collection
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="group bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 hover:scale-105" data-aos="fade-up" data-aos-delay="200">
+                        <div class="h-48 bg-gradient-to-br from-blue-900/50 to-blue-700/30 flex items-center justify-center">
+                            <i class="fas fa-couch text-6xl text-blue-400"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-3">Modern Living</h3>
+                            <p class="text-gray-400 mb-4">Contemporary designs for modern homes, featuring clean lines and functional beauty.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-semibold">25+ Items</span>
+                                <button onclick="filterByCollection('living')" class="px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary hover:text-white transition-colors duration-300">
+                                    View Collection
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="group bg-black/30 backdrop-blur-lg border border-primary/20 rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 hover:scale-105" data-aos="fade-up" data-aos-delay="300">
+                        <div class="h-48 bg-gradient-to-br from-green-900/50 to-green-700/30 flex items-center justify-center">
+                            <i class="fas fa-store text-6xl text-green-400"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-3">Commercial Pro</h3>
+                            <p class="text-gray-400 mb-4">Durable, stylish furniture designed for cafés, restaurants, and business spaces.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary font-semibold">30+ Items</span>
+                                <button onclick="filterByCollection('commercial')" class="px-4 py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary hover:text-white transition-colors duration-300">
+                                    View Collection
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Information -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right">
+                        <h2 class="text-4xl font-bold mb-6 bg-gradient-to-r from-white to-primary bg-clip-text text-transparent">
+                            Quality You Can Trust
+                        </h2>
+                        <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                            Every piece in our collection is crafted by skilled artisans using premium materials. We work directly with manufacturers to ensure the highest quality standards and competitive pricing.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="text-white">Premium hardwood and sustainable materials</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="text-white">Handcrafted by experienced artisans</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="text-white">Quality inspection before delivery</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="text-white">Warranty and after-sales support</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                        <div class="bg-gradient-to-br from-primary/20 to-secondary/10 border border-primary/30 rounded-xl p-6 text-center">
+                            <i class="fas fa-hammer text-3xl text-primary mb-3"></i>
+                            <h4 class="text-white font-semibold mb-2">Expert Craftsmanship</h4>
+                            <p class="text-gray-400 text-sm">Decades of experience in furniture making</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-primary/20 to-secondary/10 border border-primary/30 rounded-xl p-6 text-center">
+                            <i class="fas fa-leaf text-3xl text-primary mb-3"></i>
+                            <h4 class="text-white font-semibold mb-2">Sustainable</h4>
+                            <p class="text-gray-400 text-sm">Eco-friendly materials and processes</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-primary/20 to-secondary/10 border border-primary/30 rounded-xl p-6 text-center">
+                            <i class="fas fa-shipping-fast text-3xl text-primary mb-3"></i>
+                            <h4 class="text-white font-semibold mb-2">Fast Delivery</h4>
+                            <p class="text-gray-400 text-sm">Quick turnaround times</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-primary/20 to-secondary/10 border border-primary/30 rounded-xl p-6 text-center">
+                            <i class="fas fa-medal text-3xl text-primary mb-3"></i>
+                            <h4 class="text-white font-semibold mb-2">Premium Quality</h4>
+                            <p class="text-gray-400 text-sm">Only the finest materials used</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-lg border-t border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-couch mr-2"></i>FurniHub
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Premium furniture marketplace connecting customers with master craftsmen
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-phone mr-2 text-primary"></i>
+                            Order Confirmation: +1234567890
+                        </p>
+                        <p class="text-gray-400 flex items-center justify-center">
+                            <i class="fas fa-headset mr-2 text-primary"></i>
+                            Support & Complaints: +1234567891
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex justify-center md:justify-end space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-2">&copy; 2026 FurniHub. All rights reserved.</p>
+                    <a href="admin-login.html" class="text-xs text-gray-500 hover:text-primary transition-colors duration-300">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Load products when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            loadHotOffers();
+            
+            // Category filter
+            document.getElementById('categoryFilter').addEventListener('change', function() {
+                loadProducts(this.value);
+            });
+            
+            // Initialize advanced filters
+            initializeAdvancedFilters();
+        });
+        
+        // Advanced Filtering Functions
+        function initializeAdvancedFilters() {
+            // Price slider event listeners
+            const minPriceSlider = document.getElementById('minPriceSlider');
+            const maxPriceSlider = document.getElementById('maxPriceSlider');
+            const minPriceValue = document.getElementById('minPriceValue');
+            const maxPriceValue = document.getElementById('maxPriceValue');
+            
+            if (minPriceSlider && maxPriceSlider) {
+                minPriceSlider.addEventListener('input', function() {
+                    const minValue = parseInt(this.value);
+                    const maxValue = parseInt(maxPriceSlider.value);
+                    
+                    if (minValue >= maxValue) {
+                        this.value = maxValue - 50;
+                    }
+                    
+                    minPriceValue.textContent = this.value;
+                });
+                
+                maxPriceSlider.addEventListener('input', function() {
+                    const minValue = parseInt(minPriceSlider.value);
+                    const maxValue = parseInt(this.value);
+                    
+                    if (maxValue <= minValue) {
+                        this.value = minValue + 50;
+                    }
+                    
+                    maxPriceValue.textContent = this.value;
+                });
+            }
+            
+            // Toggle filters on mobile
+            const toggleFilters = document.getElementById('toggleFilters');
+            const filtersContent = document.getElementById('filtersContent');
+            
+            if (toggleFilters && filtersContent) {
+                toggleFilters.addEventListener('click', function() {
+                    filtersContent.classList.toggle('hidden');
+                });
+            }
+            
+            // Handle "All" checkboxes
+            setupFilterCheckboxes();
+            
+            // Auto-apply filters on change
+            setupAutoFiltering();
+        }
+        
+        function setupAutoFiltering() {
+            // Add event listeners to all filter inputs for real-time filtering
+            const filterInputs = document.querySelectorAll('input[name="category"], input[name="woodType"], input[name="productType"], #minPriceSlider, #maxPriceSlider');
+            
+            filterInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    // Debounce the filtering to avoid too many API calls
+                    clearTimeout(window.filterTimeout);
+                    window.filterTimeout = setTimeout(() => {
+                        applyFilters();
+                    }, 300);
+                });
+            });
+        }
+        
+        function setupFilterCheckboxes() {
+            const filterGroups = ['category', 'woodType', 'productType'];
+            
+            filterGroups.forEach(group => {
+                const checkboxes = document.querySelectorAll(`input[name="${group}"]`);
+                const allCheckbox = document.querySelector(`input[name="${group}"][value=""]`);
+                
+                if (allCheckbox) {
+                    allCheckbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            checkboxes.forEach(cb => {
+                                if (cb !== this) cb.checked = false;
+                            });
+                        }
+                        applyFilters();
+                    });
+                }
+                
+                checkboxes.forEach(checkbox => {
+                    if (checkbox !== allCheckbox) {
+                        checkbox.addEventListener('change', function() {
+                            if (this.checked && allCheckbox) {
+                                allCheckbox.checked = false;
+                            }
+                            
+                            // If no specific options are selected, check "All"
+                            const specificChecked = Array.from(checkboxes).some(cb => cb !== allCheckbox && cb.checked);
+                            if (!specificChecked && allCheckbox) {
+                                allCheckbox.checked = true;
+                            }
+                            
+                            applyFilters();
+                        });
+                    }
+                });
+            });
+        }
+        
+        async function applyFilters() {
+            const filters = getSelectedFilters();
+            
+            // Show loading state
+            const productsGrid = document.getElementById('productsGrid');
+            if (productsGrid) {
+                productsGrid.innerHTML = '<div class="col-span-full text-center py-8"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div><p class="text-gray-400">Filtering products...</p></div>';
+            }
+            
+            try {
+                await loadProductsWithFilters(filters);
+            } catch (error) {
+                console.error('Error applying filters:', error);
+                showNotification('Error filtering products', 'error');
+            }
+        }
+        
+        function clearFilters() {
+            // Reset all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.checked = cb.value === '';
+            });
+            
+            // Reset price sliders
+            const minSlider = document.getElementById('minPriceSlider');
+            const maxSlider = document.getElementById('maxPriceSlider');
+            const minValue = document.getElementById('minPriceValue');
+            const maxValue = document.getElementById('maxPriceValue');
+            
+            if (minSlider && maxSlider) {
+                minSlider.value = 0;
+                maxSlider.value = 5000;
+                minValue.textContent = '0';
+                maxValue.textContent = '5000';
+            }
+            
+            // Load all products
+            loadProducts();
+        }
+        
+        function getSelectedFilters() {
+            const filters = {
+                categories: [],
+                woodTypes: [],
+                productTypes: [],
+                minPrice: parseInt(document.getElementById('minPriceSlider')?.value || 0),
+                maxPrice: parseInt(document.getElementById('maxPriceSlider')?.value || 5000)
+            };
+            
+            // Get selected categories
+            document.querySelectorAll('input[name="category"]:checked').forEach(cb => {
+                if (cb.value) filters.categories.push(cb.value);
+            });
+            
+            // Get selected wood types
+            document.querySelectorAll('input[name="woodType"]:checked').forEach(cb => {
+                if (cb.value) filters.woodTypes.push(cb.value);
+            });
+            
+            // Get selected product types
+            document.querySelectorAll('input[name="productType"]:checked').forEach(cb => {
+                if (cb.value) filters.productTypes.push(cb.value);
+            });
+            
+            return filters;
+        }
+        
+        async function loadProductsWithFilters(filters) {
+            try {
+                // Build query parameters
+                const params = new URLSearchParams();
+                
+                if (filters.categories.length > 0) {
+                    params.append('categories', filters.categories.join(','));
+                }
+                if (filters.woodTypes.length > 0) {
+                    params.append('woodTypes', filters.woodTypes.join(','));
+                }
+                if (filters.productTypes.length > 0) {
+                    params.append('productTypes', filters.productTypes.join(','));
+                }
+                if (filters.minPrice > 0) {
+                    params.append('minPrice', filters.minPrice);
+                }
+                if (filters.maxPrice < 5000) {
+                    params.append('maxPrice', filters.maxPrice);
+                }
+                
+                const response = await fetch(`${API_BASE_URL}/api/products/filter?${params.toString()}`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    displayProducts(data.products || data);
+                    updateResultsCount(data.products ? data.products.length : data.length);
+                } else {
+                    // Fallback to local filtering
+                    const allProducts = getProducts();
+                    const filteredProducts = filterProductsLocally(allProducts, filters);
+                    displayProducts(filteredProducts);
+                    updateResultsCount(filteredProducts.length);
+                }
+            } catch (error) {
+                console.error('Error loading filtered products:', error);
+                // Fallback to local filtering
+                const allProducts = getProducts();
+                const filteredProducts = filterProductsLocally(allProducts, filters);
+                displayProducts(filteredProducts);
+                updateResultsCount(filteredProducts.length);
+            }
+        }
+        
+        function filterProductsLocally(products, filters) {
+            return products.filter(product => {
+                // Category filter
+                if (filters.categories.length > 0) {
+                    const categoryMatch = filters.categories.some(cat => 
+                        product.category_id == cat || product.category === cat
+                    );
+                    if (!categoryMatch) return false;
+                }
+                
+                // Wood type filter
+                if (filters.woodTypes.length > 0) {
+                    const woodMatch = filters.woodTypes.some(wood => 
+                        product.material && product.material.toLowerCase().includes(wood.toLowerCase())
+                    );
+                    if (!woodMatch) return false;
+                }
+                
+                // Product type filter
+                if (filters.productTypes.length > 0) {
+                    const typeMatch = filters.productTypes.some(type => {
+                        const productName = product.name.toLowerCase();
+                        const productType = (product.product_type || '').toLowerCase();
+                        const category = (product.category || '').toLowerCase();
+                        
+                        // Enhanced matching logic
+                        if (type === 'antique') {
+                            return category.includes('antique') || productName.includes('antique') || productName.includes('vintage');
+                        }
+                        if (type === 'cafe') {
+                            return category.includes('cafe') || category.includes('commercial') || productName.includes('cafe') || productName.includes('restaurant');
+                        }
+                        
+                        return productName.includes(type) || productType.includes(type);
+                    });
+                    if (!typeMatch) return false;
+                }
+                
+                // Price filter
+                const price = parseFloat(product.price || 0);
+                if (price < filters.minPrice || price > filters.maxPrice) {
+                    return false;
+                }
+                
+                return true;
+            });
+        }
+        
+        function updateResultsCount(count) {
+            const resultsCount = document.getElementById('resultsCount');
+            if (resultsCount) {
+                resultsCount.textContent = count;
+            }
+        }
+        
+        function filterByCollection(category) {
+            // Clear all filters first
+            clearFilters();
+            
+            // Set the specific category
+            const categoryCheckbox = document.querySelector(`input[name="category"][value="${category}"]`);
+            if (categoryCheckbox) {
+                categoryCheckbox.checked = true;
+                document.querySelector('input[name="category"][value=""]').checked = false;
+            }
+            
+            // Apply the filter
+            applyFilters();
+        }
+        
+        // Sort functionality
+        document.getElementById('sortFilter')?.addEventListener('change', function() {
+            const sortBy = this.value;
+            const productsGrid = document.getElementById('productsGrid');
+            if (!productsGrid) return;
+            
+            const productCards = Array.from(productsGrid.children);
+            
+            productCards.sort((a, b) => {
+                const aName = a.querySelector('h3').textContent;
+                const bName = b.querySelector('h3').textContent;
+                const aPrice = parseFloat(a.querySelector('.text-lg.font-bold')?.textContent.replace('$', '') || 0);
+                const bPrice = parseFloat(b.querySelector('.text-lg.font-bold')?.textContent.replace('$', '') || 0);
+                
+                switch (sortBy) {
+                    case 'name':
+                        return aName.localeCompare(bName);
+                    case 'price_low':
+                        return aPrice - bPrice;
+                    case 'price_high':
+                        return bPrice - aPrice;
+                    default:
+                        return 0;
+                }
+            });
+            
+            productsGrid.innerHTML = '';
+            productCards.forEach(card => productsGrid.appendChild(card));
+        });
+        
+        // View toggle functionality
+        document.getElementById('gridView')?.addEventListener('click', function() {
+            const productsGrid = document.getElementById('productsGrid');
+            if (productsGrid) {
+                productsGrid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8';
+            }
+            
+            // Update button states
+            this.classList.add('bg-primary/20', 'text-primary');
+            this.classList.remove('bg-black/50', 'text-gray-400');
+            
+            const listView = document.getElementById('listView');
+            if (listView) {
+                listView.classList.remove('bg-primary/20', 'text-primary');
+                listView.classList.add('bg-black/50', 'text-gray-400');
+            }
+        });
+        
+        document.getElementById('listView')?.addEventListener('click', function() {
+            const productsGrid = document.getElementById('productsGrid');
+            if (productsGrid) {
+                productsGrid.className = 'grid grid-cols-1 gap-4';
+            }
+            
+            // Update button states
+            this.classList.add('bg-primary/20', 'text-primary');
+            this.classList.remove('bg-black/50', 'text-gray-400');
+            
+            const gridView = document.getElementById('gridView');
+            if (gridView) {
+                gridView.classList.remove('bg-primary/20', 'text-primary');
+                gridView.classList.add('bg-black/50', 'text-gray-400');
+            }
+        });
+        
+        // Make functions globally accessible
+        window.applyFilters = applyFilters;
+        window.clearFilters = clearFilters;
+        window.filterByCollection = filterByCollection;
+    </script>
+</body>
+</html>
